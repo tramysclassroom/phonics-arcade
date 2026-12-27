@@ -107,7 +107,7 @@
     }
     .cell:hover { background: #fde68a; }
     .cell-word {
-      font-size: clamp(1.25rem, 3.2vw, 2.7rem);
+      font-size: clamp(1.1rem, 2.8vw, 2.5rem);
       font-weight: bold;
       color: #1e293b;
       line-height: 1.1;
@@ -185,7 +185,7 @@
       <span><span id="score-white" class="score-num">0</span> 白子 ⚪</span>
     </div>
     <div id="turn-badge" class="turn-badge">輪到：黑子 ⚫</div>
-    <div id="rule-tag" class="rule-tag">連 4 子獲勝</div>
+    <div id="rule-tag" class="rule-tag">載入中...</div>
     <button class="btn" onclick="initBoard()">下一局</button>
     <button class="btn warn" onclick="resetScores()">歸零比分</button>
   </div>
@@ -218,8 +218,8 @@
 
   <script src="../data/phonics.js"></script>
   <script>
-    let SIZE = 5;
-    let WIN_COUNT = 4;
+    let SIZE = 6;
+    let WIN_COUNT = 5;
     let boardState = [];
     let cellWords = [];
     let currentPlayer = "black";
@@ -253,9 +253,11 @@
     wordPool.forEach(w => uniqueMap.set(w.word, w));
     wordPool = Array.from(uniqueMap.values());
 
-    // 依單字數量自動決定最適合的棋盤大小
+    // 依所選題數自動決定棋面大小與連線規則（保證不重複）
     if (mode === "speaking") {
-      if (wordPool.length >= 25) {
+      if (wordPool.length >= 36) {
+        SIZE = 6; WIN_COUNT = 5;
+      } else if (wordPool.length >= 25) {
         SIZE = 5; WIN_COUNT = 4;
       } else if (wordPool.length >= 16) {
         SIZE = 4; WIN_COUNT = 4;
@@ -267,7 +269,7 @@
     }
 
     document.getElementById("rule-tag").textContent =
-      `${mode === "speaking" ? "🗣️ Speaking" : "🎧 Listening"}｜${SIZE}×${SIZE} 連 ${WIN_COUNT} 子勝`;
+      `${mode === "speaking" ? "🗣️ Speaking" : "🎧 Listening"}｜${wordPool.length} 題｜${SIZE}×${SIZE} 連 ${WIN_COUNT} 子勝`;
 
     function updateScoreUI() {
       document.getElementById("score-black").textContent = scores.black;
