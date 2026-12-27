@@ -35,6 +35,7 @@
       align-items: center;
       justify-content: center;
       padding: 8px 12px;
+      touch-action: manipulation;
     }
 
     .cabinet {
@@ -67,7 +68,7 @@
     .top-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -75,18 +76,17 @@
       padding: 7px 14px;
       border-radius: 8px;
       font-family: "Press Start 2P", monospace;
-      font-size: clamp(0.68rem, 1.15vw, 0.85rem);
+      font-size: clamp(0.65rem, 1.1vw, 0.82rem);
       background: #162235;
       border: 3px solid var(--yellow);
       color: #fff;
     }
-
     .badge.cyan { border-color: var(--cyan); color: var(--cyan); }
     .badge.pink { border-color: var(--red); color: #fda4af; }
 
     .arc-btn {
       font-family: "Press Start 2P", monospace;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       padding: 9px 12px;
       border-radius: 8px;
       border: 3px solid #94a3b8;
@@ -102,15 +102,15 @@
       background: var(--green);
       border-color: #bbf7d0;
       color: #052e16;
-      font-size: 0.9rem;
-      padding: 14px 22px;
+      font-size: 0.82rem;
+      padding: 12px 20px;
     }
     .arc-btn.fail {
       background: var(--red);
       border-color: #fecdd3;
       color: #fff;
-      font-size: 0.9rem;
-      padding: 14px 22px;
+      font-size: 0.82rem;
+      padding: 12px 20px;
     }
 
     .screen {
@@ -118,7 +118,7 @@
       background: var(--screen);
       border: 5px solid #334155;
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -128,11 +128,21 @@
 
     .status-banner {
       font-family: "Press Start 2P", monospace;
-      font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+      font-size: clamp(0.75rem, 1.45vw, 0.98rem);
       color: var(--yellow);
       margin-bottom: 10px;
       text-align: center;
       line-height: 1.5;
+    }
+
+    /* 放船工具列與船塢 */
+    .setup-panel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .setup-tools {
@@ -140,22 +150,77 @@
       gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 12px;
     }
 
+    .dock {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+      border: 3px dashed #38bdf8;
+      border-radius: 10px;
+      padding: 10px 16px;
+      min-height: 68px;
+      width: min(92vw, 700px);
+    }
+
+    .dock-label {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.65rem;
+      color: #7dd3fc;
+    }
+
+    .dock-ship {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: linear-gradient(180deg, #94a3b8 0%, #475569 50%, #334155 100%);
+      border: 3px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 6px 10px;
+      cursor: grab;
+      box-shadow: 0 4px 0 #020617;
+      user-select: none;
+      touch-action: none;
+    }
+    .dock-ship:active { cursor: grabbing; transform: scale(1.05); }
+    .dock-ship.selected { border-color: var(--yellow); box-shadow: 0 0 12px rgba(250, 204, 21, 0.7); }
+    .dock-ship.vertical { flex-direction: column; border-radius: 16px; padding: 10px 6px; }
+    .dock-seg {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dock-seg::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    /* 棋盤 */
     .board {
       display: grid;
       gap: 6px;
-      background: #1e3a8a;
+      background: #0c4a6e;
       padding: 8px;
       border-radius: 12px;
       border: 4px solid var(--cyan);
-      width: min(90vw, 72vh);
-      height: min(90vw, 72vh);
+      width: min(88vw, 68vh);
+      height: min(88vw, 68vh);
+      position: relative;
     }
 
     .cell {
-      background: #e0f2fe;
+      background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -164,11 +229,22 @@
       user-select: none;
       position: relative;
       padding: 2px;
-      box-shadow: inset 0 -3px 0 #7dd3fc;
+      box-shadow: inset 0 -3px 0 #38bdf8;
       transition: background 0.12s;
+      overflow: hidden;
     }
 
     .cell:hover { background: #fef08a; }
+
+    /* 拖移預覽格 */
+    .cell.preview-ok {
+      background: rgba(34, 197, 94, 0.55) !important;
+      box-shadow: inset 0 0 0 3px #bbf7d0 !important;
+    }
+    .cell.preview-bad {
+      background: rgba(244, 63, 94, 0.55) !important;
+      box-shadow: inset 0 0 0 3px #fecdd3 !important;
+    }
 
     .cell-word {
       font-family: "Comic Neue", "Comic Sans MS", Arial, sans-serif;
@@ -177,45 +253,95 @@
       white-space: nowrap;
       line-height: 1.35;
       padding-bottom: 2px;
+      z-index: 1;
     }
 
-    .board.size-6 .cell-word { font-size: clamp(1.05rem, 2.3vw, 2.1rem); }
-    .board.size-5 .cell-word { font-size: clamp(1.25rem, 2.8vw, 2.6rem); }
-    .board.size-4 .cell-word { font-size: clamp(1.5rem, 3.5vw, 3.2rem); }
+    .board.size-6 .cell-word { font-size: clamp(1.05rem, 2.2vw, 2rem); }
+    .board.size-5 .cell-word { font-size: clamp(1.25rem, 2.7vw, 2.5rem); }
+    .board.size-4 .cell-word { font-size: clamp(1.5rem, 3.4vw, 3.1rem); }
 
-    /* 放船與攻擊狀態 */
+    /* 自繪裝甲船艦（無 emoji） */
     .cell.ship {
-      background: #475569;
-      box-shadow: inset 0 -3px 0 #1e293b;
+      background: linear-gradient(180deg, #64748b 0%, #334155 100%);
+      box-shadow: inset 0 0 0 3px #e2e8f0;
+      cursor: grab;
     }
-    .cell.ship::after {
-      content: "🚢";
-      font-size: clamp(1.5rem, 3vw, 2.6rem);
+    .ship-turret {
+      width: 58%;
+      height: 58%;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 3px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .ship-turret::after {
+      content: "";
+      width: 38%;
+      height: 38%;
+      border-radius: 50%;
+      background: #38bdf8;
     }
 
+    /* 命中爆炸（SVG + 震動動畫，無 emoji） */
     .cell.hit {
-      background: #dc2626;
-      box-shadow: inset 0 -3px 0 #991b1b;
+      background: radial-gradient(circle, #fb923c 0%, #dc2626 65%, #7f1d1d 100%);
+      box-shadow: inset 0 0 0 3px #fef08a;
+      animation: shake 0.28s ease-in-out;
     }
-    .cell.hit .cell-word { opacity: 0.2; }
-    .cell.hit::after {
-      content: "💥";
-      position: absolute;
-      font-size: clamp(1.8rem, 4vw, 3.2rem);
-    }
+    .cell.hit .cell-word { opacity: 0.12; }
 
+    /* 落水水花（SVG + 波紋動畫，無 emoji） */
     .cell.miss {
-      background: #0c4a6e;
+      background: radial-gradient(circle, #0284c7 0%, #0c4a6e 80%);
       box-shadow: inset 0 -3px 0 #082f49;
     }
-    .cell.miss .cell-word { opacity: 0.25; color: #bae6fd; }
-    .cell.miss::after {
-      content: "💦";
+    .cell.miss .cell-word { opacity: 0.18; color: #bae6fd; }
+
+    .fx-svg {
       position: absolute;
-      font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+      width: 86%;
+      height: 86%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .ripple-ring {
+      transform-origin: center;
+      animation: rippleOut 0.8s ease-out;
+    }
+    .blast-star {
+      transform-origin: center;
+      animation: blastPop 0.35s ease-out;
     }
 
-    /* 遮蔽畫面（2 Teams 秘密換隊用） */
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-4px, 3px); }
+      50% { transform: translate(4px, -3px); }
+      75% { transform: translate(-3px, -2px); }
+    }
+    @keyframes blastPop {
+      0% { transform: scale(0.3); opacity: 0.5; }
+      70% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes rippleOut {
+      0% { transform: scale(0.35); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.9; }
+    }
+
+    /* 拖移中的幽靈船 */
+    .drag-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.85;
+      transform: translate(-50%, -50%);
+    }
+
+    /* 遮蔽畫面 */
     .cover-screen {
       display: none;
       position: fixed;
@@ -230,7 +356,7 @@
     }
     .cover-screen.show { display: flex; }
 
-    /* 答題彈窗 */
+    /* 彈窗 */
     .modal {
       display: none;
       position: fixed;
@@ -308,14 +434,15 @@
   <div class="cabinet">
     <div class="top-bar">
       <div class="top-group">
-        <button class="arc-btn" onclick="location.href='../index.html'">◀ BACK</button>
+        <button class="arc-btn" onclick="location.href='../index.html'">BACK</button>
         <div class="badge cyan" id="score-a">TEAM A: 0</div>
         <div class="badge pink" id="score-b">LEFT: 7</div>
       </div>
 
-      <div class="badge" id="turn-badge">PHASE: SETUP</div>
+      <div class="badge" id="turn-badge">SETUP</div>
 
       <div class="top-group">
+        <button class="arc-btn blue" id="sfx-btn" onclick="toggleSfx()">SFX: ON</button>
         <button class="arc-btn warn" onclick="location.reload()">RESTART</button>
       </div>
     </div>
@@ -323,10 +450,14 @@
     <div class="screen">
       <div class="status-banner" id="status-banner">LOADING...</div>
 
-      <div class="setup-tools hidden" id="setup-tools">
-        <button class="arc-btn blue" id="orient-btn" onclick="toggleOrientation()">DIR: HORIZONTAL ↔</button>
-        <button class="arc-btn warn" onclick="clearCurrentSetup()">CLEAR</button>
-        <button class="arc-btn ok" id="done-setup-btn" onclick="finishSetup()" style="font-size:0.75rem; padding:10px 18px;">DONE ✅</button>
+      <!-- 2 Teams 拖移放船面板 -->
+      <div class="setup-panel hidden" id="setup-panel">
+        <div class="setup-tools">
+          <button class="arc-btn blue" id="orient-btn" onclick="toggleOrientation()">DIR: HORIZONTAL</button>
+          <button class="arc-btn warn" onclick="clearCurrentSetup()">CLEAR</button>
+          <button class="arc-btn ok" onclick="finishSetup()" style="font-size:0.75rem; padding:10px 18px;">DONE</button>
+        </div>
+        <div class="dock" id="ship-dock"></div>
       </div>
 
       <div class="board" id="board"></div>
@@ -341,7 +472,7 @@
     <p style="font-size:2rem; color:#bae6fd; margin:16px 0 28px;" id="cover-desc">
       Pass the screen to the next team!
     </p>
-    <button class="arc-btn ok" onclick="closeCover()">READY ▶</button>
+    <button class="arc-btn ok" onclick="closeCover()">READY</button>
   </div>
 
   <!-- Speaking 彈窗 -->
@@ -349,10 +480,10 @@
     <div class="modal-box">
       <h2 class="modal-title">READ TO FIRE!</h2>
       <div class="big-word" id="s-word">cake</div>
-      <button class="arc-btn blue" id="s-speak-btn" style="font-size:0.85rem; padding:12px 20px;">🔊 HEAR WORD</button>
+      <button class="arc-btn blue" id="s-speak-btn" style="font-size:0.85rem; padding:12px 20px;">HEAR WORD</button>
       <div class="action-row">
-        <button class="arc-btn ok" onclick="confirmSpeaking(true)">🔥 FIRE!</button>
-        <button class="arc-btn fail" onclick="confirmSpeaking(false)">❌ PASS</button>
+        <button class="arc-btn ok" onclick="confirmSpeaking(true)">FIRE!</button>
+        <button class="arc-btn fail" onclick="confirmSpeaking(false)">PASS</button>
       </div>
     </div>
   </div>
@@ -361,8 +492,14 @@
   <div class="modal" id="listen-modal">
     <div class="modal-box">
       <h2 class="modal-title">LISTEN TO FIRE!</h2>
-      <div style="font-size:4.5rem; margin:6px 0;" id="l-emoji">🚢</div>
-      <button class="arc-btn blue" id="l-speak-btn" style="font-size:0.85rem; padding:12px 20px;">🔊 LISTEN AGAIN</button>
+      <svg viewBox="0 0 100 100" style="width:90px; height:90px; margin:8px auto; display:block;">
+        <circle cx="50" cy="50" r="44" fill="#0c4a6e" stroke="#38bdf8" stroke-width="5"/>
+        <circle cx="50" cy="50" r="28" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 6"/>
+        <circle cx="50" cy="50" r="10" fill="#facc15"/>
+        <line x1="50" y1="6" x2="50" y2="94" stroke="#38bdf8" stroke-width="3"/>
+        <line x1="6" y1="50" x2="94" y2="50" stroke="#38bdf8" stroke-width="3"/>
+      </svg>
+      <button class="arc-btn blue" id="l-speak-btn" style="font-size:0.85rem; padding:12px 20px;">LISTEN AGAIN</button>
       <div class="choices" id="l-choices"></div>
       <p id="l-feedback" style="font-family:'Comic Neue','Comic Sans MS',sans-serif; font-weight:700; font-size:1.7rem; min-height:32px; margin:16px 0 0;"></p>
     </div>
@@ -370,18 +507,174 @@
 
   <script src="../data/phonics.js?v=3"></script>
   <script>
+    // ====== 1. Web Audio API 合成音效（落水 / 爆炸 / 放船 / 勝利） ======
+    let sfxEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById("sfx-btn").textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
+    }
+
+    // 炸彈落水音效（Splash）
+    function playSplashSound() {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+
+      // 白噪音水花
+      const bufferSize = ctx.sampleRate * 0.55;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1400, now);
+      filter.frequency.exponentialRampToValueAtTime(280, now + 0.5);
+      filter.Q.value = 1.6;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.01, now);
+      gain.gain.linearRampToValueAtTime(0.45, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+
+      // 「撲通」低頻水泡音
+      const osc = ctx.createOscillator();
+      const oscGain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(260, now);
+      osc.frequency.exponentialRampToValueAtTime(75, now + 0.22);
+      oscGain.gain.setValueAtTime(0.3, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(oscGain);
+      oscGain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+
+    // 命中爆炸音效（Boom / Explosion）
+    function playExplosionSound() {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+
+      // 低頻衝擊波
+      const osc = ctx.createOscillator();
+      const oscGain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(28, now + 0.45);
+      oscGain.gain.setValueAtTime(0.5, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+      osc.connect(oscGain);
+      oscGain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.52);
+
+      // 爆裂雜訊
+      const bufferSize = ctx.sampleRate * 0.7;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(2200, now);
+      filter.frequency.exponentialRampToValueAtTime(160, now + 0.65);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.6, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+    }
+
+    function playPlaceSound() {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.setValueAtTime(480, now + 0.05);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }
+
+    function playWinSound() {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+      [523, 659, 784, 1046].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+        gain.gain.setValueAtTime(0.14, now + idx * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.12);
+        osc.stop(now + idx * 0.12 + 0.28);
+      });
+    }
+
+    // SVG 圖示產生器（完全不用 Emoji）
+    const HIT_SVG = `
+      <svg class="fx-svg blast-star" viewBox="0 0 100 100">
+        <polygon points="50,4 62,32 94,28 72,50 92,76 62,70 50,96 38,70 8,76 28,50 6,28 38,32"
+                 fill="#facc15" stroke="#7f1d1d" stroke-width="5"/>
+        <polygon points="50,20 58,40 78,38 64,52 76,70 56,64 50,82 44,64 24,70 36,52 22,38 42,40"
+                 fill="#ef4444"/>
+        <circle cx="50" cy="50" r="12" fill="#fff7ed"/>
+      </svg>`;
+
+    const MISS_SVG = `
+      <svg class="fx-svg ripple-ring" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#bae6fd" stroke-width="5" opacity="0.85"/>
+        <circle cx="50" cy="50" r="26" fill="none" stroke="#7dd3fc" stroke-width="4" opacity="0.9"/>
+        <circle cx="50" cy="50" r="12" fill="#e0f2fe" opacity="0.9"/>
+      </svg>`;
+
+    // ====== 2. 遊戲核心設定 ======
     const params = new URLSearchParams(window.location.search);
     const bankKeys = (params.get("bank") || "short_o,short_u,long_o,long_u").split(",");
     const level = params.get("level") || "easy";
     const mode = params.get("mode") || "speaking";
-    const players = params.get("players") || "cpu"; // 'cpu' or '2p'
+    const players = params.get("players") || "cpu";
     const SIZE = parseInt(params.get("size") || "5", 10);
 
-    // 依棋盤大小決定船隊配置
     const FLEET = SIZE === 4 ? [3, 2] : SIZE === 5 ? [3, 2, 2] : [3, 3, 2, 2];
     const TOTAL_SHIP_CELLS = FLEET.reduce((a, b) => a + b, 0);
 
-    // 載入題庫
     let wordPool = [];
     bankKeys.forEach(k => {
       const bank = window.PHONICS_BANK[k];
@@ -400,26 +693,24 @@
     wordPool.forEach(w => uniqueMap.set(w.word, w));
     wordPool = Array.from(uniqueMap.values());
 
-    // 產生各自棋盤上的單字（不重複，不足補 ★）
     function generateWords() {
       const shuffled = [...wordPool].sort(() => Math.random() - 0.5);
       return Array.from({ length: SIZE * SIZE }, (_, i) => shuffled[i] || null);
     }
 
     function emptyGrid() {
-      return Array.from({ length: SIZE }, () => Array(SIZE).fill(false));
+      return Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
     }
 
-    // 遊戲狀態
-    let phase = players === "2p" ? "setupA" : "battle"; // setupA, setupB, battle, end
-    let currentAttacker = "A"; // 'A' or 'B'
-    let orientation = "H"; // 'H' or 'V'
-    let placedFleet = [];
+    let phase = players === "2p" ? "setupA" : "battle";
+    let currentAttacker = "A";
+    let orientation = "H";
     let pendingTarget = null;
 
+    // shipId 陣列（方便辨識與拖移）
     let shipsA = emptyGrid();
-    let shipsB = emptyGrid(); // cpu 模式時使用 shipsB 作為電腦船隊
-    let shotsOnA = emptyGrid(); // 'hit' | 'miss' | false
+    let shipsB = emptyGrid();
+    let shotsOnA = emptyGrid();
     let shotsOnB = emptyGrid();
     let wordsA = generateWords();
     let wordsB = generateWords();
@@ -428,16 +719,24 @@
     let hitsOnB = 0;
     let totalShotsCPU = 0;
 
+    // 待放船塢狀態
+    let dockShips = [];
+    let draggingShip = null; // { id, len, fromBoard, ghostEl }
+
+    function initDock() {
+      dockShips = FLEET.map((len, idx) => ({ id: idx + 1, len, placed: false }));
+    }
+
     function randomPlaceShips(grid) {
-      FLEET.forEach(len => {
+      FLEET.forEach((len, idx) => {
         let placed = false;
         while (!placed) {
           const isH = Math.random() > 0.5;
           const r = Math.floor(Math.random() * (isH ? SIZE : SIZE - len + 1));
           const c = Math.floor(Math.random() * (isH ? SIZE - len + 1 : SIZE));
-          if (canPlace(grid, r, c, len, isH ? "H" : "V")) {
+          if (canPlace(grid, r, c, len, isH ? "H" : "V", null)) {
             for (let i = 0; i < len; i++) {
-              grid[isH ? r : r + i][isH ? c + i : c] = true;
+              grid[isH ? r : r + i][isH ? c + i : c] = idx + 1;
             }
             placed = true;
           }
@@ -445,11 +744,12 @@
       });
     }
 
-    function canPlace(grid, r, c, len, dir) {
+    function canPlace(grid, r, c, len, dir, ignoreId) {
       for (let i = 0; i < len; i++) {
         const nr = dir === "H" ? r : r + i;
         const nc = dir === "H" ? c + i : c;
-        if (nr >= SIZE || nc >= SIZE || grid[nr][nc]) return false;
+        if (nr < 0 || nc < 0 || nr >= SIZE || nc >= SIZE) return false;
+        if (grid[nr][nc] !== null && grid[nr][nc] !== ignoreId) return false;
       }
       return true;
     }
@@ -457,24 +757,25 @@
     function toggleOrientation() {
       orientation = orientation === "H" ? "V" : "H";
       document.getElementById("orient-btn").textContent =
-        orientation === "H" ? "DIR: HORIZONTAL ↔" : "DIR: VERTICAL ↕";
+        orientation === "H" ? "DIR: HORIZONTAL" : "DIR: VERTICAL";
+      renderDock();
     }
 
     function clearCurrentSetup() {
       if (phase === "setupA") shipsA = emptyGrid();
       if (phase === "setupB") shipsB = emptyGrid();
-      placedFleet = [];
+      initDock();
       render();
     }
 
     function finishSetup() {
-      if (placedFleet.length < FLEET.length) {
-        alert("Please place all ships first!");
+      if (dockShips.some(s => !s.placed)) {
+        alert("Please drag all ships onto the board first!");
         return;
       }
       if (phase === "setupA") {
-        placedFleet = [];
         phase = "setupB";
+        initDock();
         showCover("TEAM A DONE!", "Ask Team A to close their eyes. Pass to Team B!");
       } else if (phase === "setupB") {
         phase = "battle";
@@ -494,10 +795,127 @@
       render();
     }
 
+    // ====== 3. 拖移放船事件（滑鼠＋觸控通用 Pointer Events） ======
+    function createGhostEl(len) {
+      const el = document.createElement("div");
+      el.className = "dock-ship drag-ghost" + (orientation === "V" ? " vertical" : "");
+      for (let i = 0; i < len; i++) {
+        const seg = document.createElement("div");
+        seg.className = "dock-seg";
+        el.appendChild(seg);
+      }
+      document.body.appendChild(el);
+      return el;
+    }
+
+    function startDrag(e, shipObj, fromBoard) {
+      if (phase !== "setupA" && phase !== "setupB") return;
+      e.preventDefault();
+      getAudioCtx();
+
+      const ghostEl = createGhostEl(shipObj.len);
+      ghostEl.style.left = `${e.clientX}px`;
+      ghostEl.style.top = `${e.clientY}px`;
+      draggingShip = { ...shipObj, fromBoard, ghostEl };
+
+      window.addEventListener("pointermove", onDragMove);
+      window.addEventListener("pointerup", onDragEnd);
+    }
+
+    function getCellFromPoint(x, y) {
+      const el = document.elementFromPoint(x, y);
+      if (!el) return null;
+      const cell = el.closest(".cell");
+      if (!cell || cell.dataset.r === undefined) return null;
+      return { r: parseInt(cell.dataset.r, 10), c: parseInt(cell.dataset.c, 10) };
+    }
+
+    function clearPreview() {
+      document.querySelectorAll(".cell.preview-ok, .cell.preview-bad").forEach(c => {
+        c.classList.remove("preview-ok", "preview-bad");
+      });
+    }
+
+    function onDragMove(e) {
+      if (!draggingShip) return;
+      draggingShip.ghostEl.style.left = `${e.clientX}px`;
+      draggingShip.ghostEl.style.top = `${e.clientY}px`;
+
+      clearPreview();
+      const pos = getCellFromPoint(e.clientX, e.clientY);
+      if (!pos) return;
+      const grid = phase === "setupA" ? shipsA : shipsB;
+      const ok = canPlace(grid, pos.r, pos.c, draggingShip.len, orientation, draggingShip.id);
+      for (let i = 0; i < draggingShip.len; i++) {
+        const nr = orientation === "H" ? pos.r : pos.r + i;
+        const nc = orientation === "H" ? pos.c + i : pos.c;
+        const target = document.querySelector(`.cell[data-r="${nr}"][data-c="${nc}"]`);
+        if (target) target.classList.add(ok ? "preview-ok" : "preview-bad");
+      }
+    }
+
+    function onDragEnd(e) {
+      if (!draggingShip) return;
+      window.removeEventListener("pointermove", onDragMove);
+      window.removeEventListener("pointerup", onDragEnd);
+      draggingShip.ghostEl.remove();
+      clearPreview();
+
+      const pos = getCellFromPoint(e.clientX, e.clientY);
+      const grid = phase === "setupA" ? shipsA : shipsB;
+
+      if (pos && canPlace(grid, pos.r, pos.c, draggingShip.len, orientation, draggingShip.id)) {
+        // 先移除舊位置（如果是從棋盤上拖移重新調整）
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            if (grid[r][c] === draggingShip.id) grid[r][c] = null;
+          }
+        }
+        // 放入新位置
+        for (let i = 0; i < draggingShip.len; i++) {
+          const nr = orientation === "H" ? pos.r : pos.r + i;
+          const nc = orientation === "H" ? pos.c + i : pos.c;
+          grid[nr][nc] = draggingShip.id;
+        }
+        const dockItem = dockShips.find(s => s.id === draggingShip.id);
+        if (dockItem) dockItem.placed = true;
+        playPlaceSound();
+      }
+      draggingShip = null;
+      render();
+    }
+
+    function renderDock() {
+      const dockEl = document.getElementById("ship-dock");
+      dockEl.innerHTML = "";
+      const unplaced = dockShips.filter(s => !s.placed);
+      if (unplaced.length === 0) {
+        dockEl.innerHTML = `<span class="dock-label" style="color:#4ade80;">ALL SHIPS DEPLOYED! PRESS DONE</span>`;
+        return;
+      }
+      const label = document.createElement("span");
+      label.className = "dock-label";
+      label.textContent = "DRAG TO BOARD:";
+      dockEl.appendChild(label);
+
+      unplaced.forEach(s => {
+        const shipEl = document.createElement("div");
+        shipEl.className = "dock-ship" + (orientation === "V" ? " vertical" : "");
+        for (let i = 0; i < s.len; i++) {
+          const seg = document.createElement("div");
+          seg.className = "dock-seg";
+          shipEl.appendChild(seg);
+        }
+        shipEl.addEventListener("pointerdown", e => startDrag(e, s, false));
+        dockEl.appendChild(shipEl);
+      });
+    }
+
+    // ====== 4. 畫面渲染 ======
     function render() {
       const boardEl = document.getElementById("board");
       const banner = document.getElementById("status-banner");
-      const setupTools = document.getElementById("setup-tools");
+      const setupPanel = document.getElementById("setup-panel");
       const turnBadge = document.getElementById("turn-badge");
       const scoreA = document.getElementById("score-a");
       const scoreB = document.getElementById("score-b");
@@ -518,40 +936,47 @@
       if (phase === "setupA" || phase === "setupB") {
         const team = phase === "setupA" ? "TEAM A" : "TEAM B";
         const grid = phase === "setupA" ? shipsA : shipsB;
-        const nextLen = FLEET[placedFleet.length];
-        setupTools.classList.remove("hidden");
+        setupPanel.classList.remove("hidden");
         turnBadge.textContent = `SETUP: ${team}`;
-        banner.textContent = nextLen
-          ? `${team}: PLACE SHIP (LENGTH ${nextLen}) — ${placedFleet.length}/${FLEET.length}`
-          : `${team}: ALL SHIPS PLACED! CLICK DONE ✅`;
+        banner.textContent = `${team}: DRAG SHIPS TO YOUR SEA! (PRESS DIR TO ROTATE)`;
+        renderDock();
 
         for (let r = 0; r < SIZE; r++) {
           for (let c = 0; c < SIZE; c++) {
+            const shipId = grid[r][c];
             const cell = document.createElement("div");
-            cell.className = "cell" + (grid[r][c] ? " ship" : "");
-            cell.onclick = () => onSetupClick(r, c);
+            cell.dataset.r = r;
+            cell.dataset.c = c;
+            cell.className = "cell" + (shipId ? " ship" : "");
+            if (shipId) {
+              const turret = document.createElement("div");
+              turret.className = "ship-turret";
+              cell.appendChild(turret);
+              const sObj = dockShips.find(s => s.id === shipId);
+              if (sObj) {
+                cell.addEventListener("pointerdown", e => startDrag(e, sObj, true));
+              }
+            }
             boardEl.appendChild(cell);
           }
         }
         return;
       }
 
-      // Battle phase
-      setupTools.classList.add("hidden");
+      setupPanel.classList.add("hidden");
       const attackingB = currentAttacker === "A";
-      const targetShips = attackingB ? shipsB : shipsA;
       const targetShots = attackingB ? shotsOnB : shotsOnA;
       const targetWords = attackingB ? wordsB : wordsA;
 
       if (players === "cpu") {
         turnBadge.textContent = "VS COMPUTER";
         banner.textContent = phase === "end"
-          ? "🏆 ALL ENEMY SHIPS SUNK!"
-          : `FIND ALL SHIPS! (${FLEET.length} SHIPS HIDDEN)`;
+          ? "ALL ENEMY SHIPS SUNK!"
+          : `FIND ALL SHIPS! (${FLEET.length} HIDDEN)`;
       } else {
         turnBadge.textContent = `TURN: TEAM ${currentAttacker}`;
         banner.textContent = phase === "end"
-          ? `🏆 TEAM ${currentAttacker} WINS!`
+          ? `TEAM ${currentAttacker} WINS!`
           : `TEAM ${currentAttacker}: ATTACK TEAM ${attackingB ? "B" : "A"}'S SEA!`;
       }
 
@@ -563,17 +988,17 @@
           const cell = document.createElement("div");
           cell.className = "cell" + (shot ? ` ${shot}` : "");
 
+          const span = document.createElement("span");
+          span.className = "cell-word";
           if (mode === "speaking") {
-            const span = document.createElement("span");
-            span.className = "cell-word";
-            span.textContent = wordObj ? wordObj.word : "★";
-            cell.appendChild(span);
+            span.textContent = wordObj ? wordObj.word : "*";
           } else {
-            const span = document.createElement("span");
-            span.className = "cell-word";
             span.textContent = `${String.fromCharCode(65 + r)}${c + 1}`;
-            cell.appendChild(span);
           }
+          cell.appendChild(span);
+
+          if (shot === "hit") cell.insertAdjacentHTML("beforeend", HIT_SVG);
+          if (shot === "miss") cell.insertAdjacentHTML("beforeend", MISS_SVG);
 
           if (!shot && phase === "battle") {
             cell.onclick = () => onBattleClick(r, c, wordObj);
@@ -583,26 +1008,13 @@
       }
     }
 
-    function onSetupClick(r, c) {
-      if (placedFleet.length >= FLEET.length) return;
-      const len = FLEET[placedFleet.length];
-      const grid = phase === "setupA" ? shipsA : shipsB;
-      if (!canPlace(grid, r, c, len, orientation)) {
-        alert("Cannot place ship there! Try another spot or rotate.");
-        return;
-      }
-      for (let i = 0; i < len; i++) {
-        grid[orientation === "H" ? r : r + i][orientation === "H" ? c + i : c] = true;
-      }
-      placedFleet.push(len);
-      render();
-    }
-
+    // ====== 5. 答題與開砲 ======
     function onBattleClick(r, c, wordObj) {
+      getAudioCtx();
       pendingTarget = { r, c, wordObj };
       if (mode === "speaking") {
         if (!wordObj) {
-          resolveShot(true);
+          resolveShot();
           return;
         }
         document.getElementById("s-word").textContent = wordObj.word;
@@ -625,7 +1037,7 @@
     function confirmSpeaking(isCorrect) {
       document.getElementById("speak-modal").classList.remove("show");
       if (isCorrect) {
-        resolveShot(true);
+        resolveShot();
       } else if (players === "2p") {
         currentAttacker = currentAttacker === "A" ? "B" : "A";
         render();
@@ -634,7 +1046,6 @@
 
     function openListeningModal(wordObj) {
       const target = wordObj || wordPool[Math.floor(Math.random() * wordPool.length)];
-      document.getElementById("l-emoji").textContent = target.emoji || "🚢";
       document.getElementById("l-feedback").textContent = "";
       document.getElementById("l-speak-btn").onclick = () => speak(target.word);
 
@@ -655,14 +1066,14 @@
           const fb = document.getElementById("l-feedback");
           if (opt.word === target.word) {
             fb.style.color = "#4ade80";
-            fb.textContent = "⭕ Correct! Firing!";
+            fb.textContent = "CORRECT! FIRING!";
             setTimeout(() => {
               document.getElementById("listen-modal").classList.remove("show");
-              resolveShot(true);
-            }, 500);
+              resolveShot();
+            }, 450);
           } else {
             fb.style.color = "#fb7185";
-            fb.textContent = `❌ Answer: ${target.word}`;
+            fb.textContent = `ANSWER: ${target.word}`;
             setTimeout(() => {
               document.getElementById("listen-modal").classList.remove("show");
               if (players === "2p") {
@@ -685,8 +1096,14 @@
       const targetShips = attackingB ? shipsB : shipsA;
       const targetShots = attackingB ? shotsOnB : shotsOnA;
 
-      const isHit = targetShips[r][c];
+      const isHit = targetShips[r][c] !== null;
       targetShots[r][c] = isHit ? "hit" : "miss";
+
+      if (isHit) {
+        playExplosionSound();
+      } else {
+        playSplashSound();
+      }
 
       if (players === "cpu") {
         totalShotsCPU++;
@@ -694,14 +1111,14 @@
         if (hitsOnB >= TOTAL_SHIP_CELLS) {
           phase = "end";
           render();
-          setTimeout(() => alert(`🎉 YOU SUNK ALL SHIPS IN ${totalShotsCPU} SHOTS!`), 150);
+          playWinSound();
+          setTimeout(() => alert(`ALL SHIPS SUNK IN ${totalShotsCPU} SHOTS!`), 250);
           return;
         }
         render();
         return;
       }
 
-      // 2 Teams 模式
       if (isHit) {
         if (attackingB) hitsOnB++;
         else hitsOnA++;
@@ -709,22 +1126,24 @@
         if (hitsOnB >= TOTAL_SHIP_CELLS || hitsOnA >= TOTAL_SHIP_CELLS) {
           phase = "end";
           render();
-          setTimeout(() => alert(`🏆 TEAM ${currentAttacker} WINS!`), 150);
+          playWinSound();
+          setTimeout(() => alert(`TEAM ${currentAttacker} WINS!`), 250);
           return;
         }
-        render(); // HIT 可繼續攻擊一次！
+        render();
       } else {
         render();
         setTimeout(() => {
           currentAttacker = currentAttacker === "A" ? "B" : "A";
           render();
-        }, 750);
+        }, 850);
       }
     }
 
-    // 啟動遊戲
     if (players === "cpu") {
       randomPlaceShips(shipsB);
+    } else {
+      initDock();
     }
     render();
   </script>
