@@ -154,16 +154,16 @@
 
     .dock {
       display: flex;
-      gap: 14px;
+      gap: 18px;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       background: #0f172a;
       border: 3px dashed #38bdf8;
       border-radius: 10px;
-      padding: 10px 16px;
-      min-height: 68px;
-      width: min(92vw, 700px);
+      padding: 10px 18px;
+      min-height: 76px;
+      width: min(92vw, 720px);
     }
 
     .dock-label {
@@ -173,40 +173,25 @@
     }
 
     .dock-ship {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      background: linear-gradient(180deg, #94a3b8 0%, #475569 50%, #334155 100%);
-      border: 3px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 6px 10px;
-      cursor: grab;
-      box-shadow: 0 4px 0 #020617;
-      user-select: none;
-      touch-action: none;
-    }
-    .dock-ship:active { cursor: grabbing; transform: scale(1.05); }
-    .dock-ship.selected { border-color: var(--yellow); box-shadow: 0 0 12px rgba(250, 204, 21, 0.7); }
-    .dock-ship.vertical { flex-direction: column; border-radius: 16px; padding: 10px 6px; }
-    .dock-seg {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #1e293b;
-      border: 2px solid #cbd5e1;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.55));
+      transition: transform 0.1s;
     }
-    .dock-seg::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #38bdf8;
+    .dock-ship:hover { transform: scale(1.06); }
+    .dock-ship:active { cursor: grabbing; transform: scale(1.08); }
+
+    /* 棋盤外框（相對定位，讓戰艦 SVG 可以完整跨越格子） */
+    .board-wrap {
+      position: relative;
+      width: min(88vw, 68vh);
+      height: min(88vw, 68vh);
     }
 
-    /* 棋盤 */
     .board {
       display: grid;
       gap: 6px;
@@ -214,10 +199,29 @@
       padding: 8px;
       border-radius: 12px;
       border: 4px solid var(--cyan);
-      width: min(88vw, 68vh);
-      height: min(88vw, 68vh);
+      width: 100%;
+      height: 100%;
       position: relative;
     }
+
+    .ship-overlay {
+      position: absolute;
+      inset: 8px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .board-ship {
+      position: absolute;
+      pointer-events: auto;
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.45));
+      touch-action: none;
+    }
+    .board-ship:active { cursor: grabbing; }
 
     .cell {
       background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
@@ -236,7 +240,6 @@
 
     .cell:hover { background: #fef08a; }
 
-    /* 拖移預覽格 */
     .cell.preview-ok {
       background: rgba(34, 197, 94, 0.55) !important;
       box-shadow: inset 0 0 0 3px #bbf7d0 !important;
@@ -260,32 +263,7 @@
     .board.size-5 .cell-word { font-size: clamp(1.25rem, 2.7vw, 2.5rem); }
     .board.size-4 .cell-word { font-size: clamp(1.5rem, 3.4vw, 3.1rem); }
 
-    /* 自繪裝甲船艦（無 emoji） */
-    .cell.ship {
-      background: linear-gradient(180deg, #64748b 0%, #334155 100%);
-      box-shadow: inset 0 0 0 3px #e2e8f0;
-      cursor: grab;
-    }
-    .ship-turret {
-      width: 58%;
-      height: 58%;
-      border-radius: 50%;
-      background: #1e293b;
-      border: 3px solid #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .ship-turret::after {
-      content: "";
-      width: 38%;
-      height: 38%;
-      border-radius: 50%;
-      background: #38bdf8;
-    }
-
-    /* 命中爆炸（SVG + 震動動畫，無 emoji） */
+    /* 命中爆炸 */
     .cell.hit {
       background: radial-gradient(circle, #fb923c 0%, #dc2626 65%, #7f1d1d 100%);
       box-shadow: inset 0 0 0 3px #fef08a;
@@ -293,7 +271,7 @@
     }
     .cell.hit .cell-word { opacity: 0.12; }
 
-    /* 落水水花（SVG + 波紋動畫，無 emoji） */
+    /* 落水水花 */
     .cell.miss {
       background: radial-gradient(circle, #0284c7 0%, #0c4a6e 80%);
       box-shadow: inset 0 -3px 0 #082f49;
@@ -332,16 +310,15 @@
       100% { transform: scale(1); opacity: 0.9; }
     }
 
-    /* 拖移中的幽靈船 */
     .drag-ghost {
       position: fixed;
       pointer-events: none;
       z-index: 999;
-      opacity: 0.85;
+      opacity: 0.9;
       transform: translate(-50%, -50%);
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.6));
     }
 
-    /* 遮蔽畫面 */
     .cover-screen {
       display: none;
       position: fixed;
@@ -356,7 +333,6 @@
     }
     .cover-screen.show { display: flex; }
 
-    /* 彈窗 */
     .modal {
       display: none;
       position: fixed;
@@ -460,7 +436,10 @@
         <div class="dock" id="ship-dock"></div>
       </div>
 
-      <div class="board" id="board"></div>
+      <div class="board-wrap">
+        <div class="board" id="board"></div>
+        <div class="ship-overlay" id="ship-overlay"></div>
+      </div>
     </div>
   </div>
 
@@ -507,14 +486,67 @@
 
   <script src="../data/phonics.js?v=3"></script>
   <script>
-    // ====== 1. Web Audio API 合成音效（落水 / 爆炸 / 放船 / 勝利） ======
+    // ====== 1. 自繪俯視戰艦 SVG（比照參考圖造型） ======
+    function createShipSVG(len, dir) {
+      // 基準是「直向」戰艦：船頭朝上、尖頭微寬中段、圓平船尾
+      const isH = dir === "H";
+      const w = 100;
+      const h = len * 100;
+
+      // 依格子長度畫對應的砲塔與艦橋細節
+      let details = "";
+      if (len === 2) {
+        details = `
+          <circle cx="50" cy="56" r="18" fill="#cbd5e1" stroke="#1e293b" stroke-width="4.5"/>
+          <path d="M28,108 Q50,88 72,108 L70,132 L30,132 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="4"/>
+          <rect x="43" y="108" width="14" height="24" rx="3" fill="#cbd5e1" stroke="#1e293b" stroke-width="3.5"/>
+          <circle cx="50" cy="156" r="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="4"/>
+        `;
+      } else {
+        details = `
+          <circle cx="50" cy="58" r="18" fill="#cbd5e1" stroke="#1e293b" stroke-width="4.5"/>
+          <path d="M27,98 Q50,76 73,98 L72,126 L28,126 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="4"/>
+          <rect x="43" y="102" width="14" height="26" rx="3" fill="#cbd5e1" stroke="#1e293b" stroke-width="3.5"/>
+          <circle cx="50" cy="154" r="16" fill="#cbd5e1" stroke="#1e293b" stroke-width="4.5"/>
+          <path d="M29,182 L71,182 L71,202 Q50,224 29,202 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="4"/>
+          <rect x="43" y="176" width="14" height="22" rx="3" fill="#cbd5e1" stroke="#1e293b" stroke-width="3.5"/>
+          <circle cx="50" cy="242" r="15" fill="#cbd5e1" stroke="#1e293b" stroke-width="4.5"/>
+        `;
+      }
+
+      const hullPath = `
+        M 42,10 L 58,10
+        Q 72,38 80,82
+        L 83,${h * 0.5}
+        Q 82,${h * 0.84} 66,${h - 14}
+        Q 50,${h - 6} 34,${h - 14}
+        Q 18,${h * 0.84} 17,${h * 0.5}
+        L 20,82
+        Q 28,38 42,10 Z
+      `;
+
+      // 如果是橫向，旋轉 SVG 畫布
+      const vbW = isH ? h : w;
+      const vbH = isH ? w : h;
+      const transform = isH ? `transform="translate(${h}, 0) rotate(90)"` : "";
+
+      return `
+        <svg viewBox="0 0 ${vbW} ${vbH}" style="width:100%; height:100%; display:block;" preserveAspectRatio="xMidYMid meet">
+          <g ${transform}>
+            <path d="${hullPath}" fill="#b0b7c3" stroke="#1e293b" stroke-width="5.5" stroke-linejoin="round"/>
+            <path d="${hullPath}" fill="none" stroke="#e2e8f0" stroke-width="2" transform="translate(0,0) scale(0.92)" transform-origin="50 ${h/2}" opacity="0.45"/>
+            ${details}
+          </g>
+        </svg>
+      `;
+    }
+
+    // ====== 2. Web Audio API 合成音效 ======
     let sfxEnabled = true;
     let audioCtx = null;
 
     function getAudioCtx() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
       return audioCtx;
     }
@@ -524,13 +556,10 @@
       document.getElementById("sfx-btn").textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
     }
 
-    // 炸彈落水音效（Splash）
     function playSplashSound() {
       if (!sfxEnabled) return;
       const ctx = getAudioCtx();
       const now = ctx.currentTime;
-
-      // 白噪音水花
       const bufferSize = ctx.sampleRate * 0.55;
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = buffer.getChannelData(0);
@@ -538,24 +567,20 @@
 
       const noise = ctx.createBufferSource();
       noise.buffer = buffer;
-
       const filter = ctx.createBiquadFilter();
       filter.type = "bandpass";
       filter.frequency.setValueAtTime(1400, now);
       filter.frequency.exponentialRampToValueAtTime(280, now + 0.5);
       filter.Q.value = 1.6;
-
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.01, now);
       gain.gain.linearRampToValueAtTime(0.45, now + 0.04);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-
       noise.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
       noise.start(now);
 
-      // 「撲通」低頻水泡音
       const osc = ctx.createOscillator();
       const oscGain = ctx.createGain();
       osc.type = "sine";
@@ -569,13 +594,10 @@
       osc.stop(now + 0.25);
     }
 
-    // 命中爆炸音效（Boom / Explosion）
     function playExplosionSound() {
       if (!sfxEnabled) return;
       const ctx = getAudioCtx();
       const now = ctx.currentTime;
-
-      // 低頻衝擊波
       const osc = ctx.createOscillator();
       const oscGain = ctx.createGain();
       osc.type = "sawtooth";
@@ -588,7 +610,6 @@
       osc.start(now);
       osc.stop(now + 0.52);
 
-      // 爆裂雜訊
       const bufferSize = ctx.sampleRate * 0.7;
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = buffer.getChannelData(0);
@@ -596,16 +617,13 @@
 
       const noise = ctx.createBufferSource();
       noise.buffer = buffer;
-
       const filter = ctx.createBiquadFilter();
       filter.type = "lowpass";
       filter.frequency.setValueAtTime(2200, now);
       filter.frequency.exponentialRampToValueAtTime(160, now + 0.65);
-
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.6, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-
       noise.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
@@ -647,7 +665,6 @@
       });
     }
 
-    // SVG 圖示產生器（完全不用 Emoji）
     const HIT_SVG = `
       <svg class="fx-svg blast-star" viewBox="0 0 100 100">
         <polygon points="50,4 62,32 94,28 72,50 92,76 62,70 50,96 38,70 8,76 28,50 6,28 38,32"
@@ -664,7 +681,7 @@
         <circle cx="50" cy="50" r="12" fill="#e0f2fe" opacity="0.9"/>
       </svg>`;
 
-    // ====== 2. 遊戲核心設定 ======
+    // ====== 3. 遊戲狀態 ======
     const params = new URLSearchParams(window.location.search);
     const bankKeys = (params.get("bank") || "short_o,short_u,long_o,long_u").split(",");
     const level = params.get("level") || "easy";
@@ -680,11 +697,8 @@
       const bank = window.PHONICS_BANK[k];
       if (!bank) return;
       if (bank.hasLevel && bank.levels) {
-        if (level === "all") {
-          wordPool.push(...(bank.levels.easy || []), ...(bank.levels.hard || []));
-        } else {
-          wordPool.push(...(bank.levels[level] || bank.levels.easy || []));
-        }
+        if (level === "all") wordPool.push(...(bank.levels.easy || []), ...(bank.levels.hard || []));
+        else wordPool.push(...(bank.levels[level] || bank.levels.easy || []));
       } else if (bank.words) {
         wordPool.push(...bank.words);
       }
@@ -707,9 +721,12 @@
     let orientation = "H";
     let pendingTarget = null;
 
-    // shipId 陣列（方便辨識與拖移）
     let shipsA = emptyGrid();
     let shipsB = emptyGrid();
+    // 記錄每艘已放置戰艦的起點與方向，方便畫出一體成型 SVG
+    let metaA = {}; // { [id]: { r, c, len, dir } }
+    let metaB = {};
+
     let shotsOnA = emptyGrid();
     let shotsOnB = emptyGrid();
     let wordsA = generateWords();
@@ -719,25 +736,27 @@
     let hitsOnB = 0;
     let totalShotsCPU = 0;
 
-    // 待放船塢狀態
     let dockShips = [];
-    let draggingShip = null; // { id, len, fromBoard, ghostEl }
+    let draggingShip = null;
 
     function initDock() {
       dockShips = FLEET.map((len, idx) => ({ id: idx + 1, len, placed: false }));
     }
 
-    function randomPlaceShips(grid) {
+    function randomPlaceShips(grid, meta) {
       FLEET.forEach((len, idx) => {
+        const id = idx + 1;
         let placed = false;
         while (!placed) {
           const isH = Math.random() > 0.5;
           const r = Math.floor(Math.random() * (isH ? SIZE : SIZE - len + 1));
           const c = Math.floor(Math.random() * (isH ? SIZE - len + 1 : SIZE));
-          if (canPlace(grid, r, c, len, isH ? "H" : "V", null)) {
+          const dir = isH ? "H" : "V";
+          if (canPlace(grid, r, c, len, dir, null)) {
             for (let i = 0; i < len; i++) {
-              grid[isH ? r : r + i][isH ? c + i : c] = idx + 1;
+              grid[isH ? r : r + i][isH ? c + i : c] = id;
             }
+            meta[id] = { r, c, len, dir };
             placed = true;
           }
         }
@@ -762,8 +781,8 @@
     }
 
     function clearCurrentSetup() {
-      if (phase === "setupA") shipsA = emptyGrid();
-      if (phase === "setupB") shipsB = emptyGrid();
+      if (phase === "setupA") { shipsA = emptyGrid(); metaA = {}; }
+      if (phase === "setupB") { shipsB = emptyGrid(); metaB = {}; }
       initDock();
       render();
     }
@@ -795,20 +814,19 @@
       render();
     }
 
-    // ====== 3. 拖移放船事件（滑鼠＋觸控通用 Pointer Events） ======
+    // ====== 4. 拖移放船 ======
     function createGhostEl(len) {
       const el = document.createElement("div");
-      el.className = "dock-ship drag-ghost" + (orientation === "V" ? " vertical" : "");
-      for (let i = 0; i < len; i++) {
-        const seg = document.createElement("div");
-        seg.className = "dock-seg";
-        el.appendChild(seg);
-      }
+      el.className = "drag-ghost";
+      const cellPx = 56;
+      el.style.width = orientation === "H" ? `${len * cellPx}px` : `${cellPx}px`;
+      el.style.height = orientation === "H" ? `${cellPx}px` : `${len * cellPx}px`;
+      el.innerHTML = createShipSVG(len, orientation);
       document.body.appendChild(el);
       return el;
     }
 
-    function startDrag(e, shipObj, fromBoard) {
+    function startDrag(e, shipObj) {
       if (phase !== "setupA" && phase !== "setupB") return;
       e.preventDefault();
       getAudioCtx();
@@ -816,7 +834,7 @@
       const ghostEl = createGhostEl(shipObj.len);
       ghostEl.style.left = `${e.clientX}px`;
       ghostEl.style.top = `${e.clientY}px`;
-      draggingShip = { ...shipObj, fromBoard, ghostEl };
+      draggingShip = { ...shipObj, ghostEl };
 
       window.addEventListener("pointermove", onDragMove);
       window.addEventListener("pointerup", onDragEnd);
@@ -842,8 +860,12 @@
       draggingShip.ghostEl.style.top = `${e.clientY}px`;
 
       clearPreview();
+      // 暫時隱藏 ghost 以取得底下的格子
+      draggingShip.ghostEl.style.display = "none";
       const pos = getCellFromPoint(e.clientX, e.clientY);
+      draggingShip.ghostEl.style.display = "block";
       if (!pos) return;
+
       const grid = phase === "setupA" ? shipsA : shipsB;
       const ok = canPlace(grid, pos.r, pos.c, draggingShip.len, orientation, draggingShip.id);
       for (let i = 0; i < draggingShip.len; i++) {
@@ -858,25 +880,26 @@
       if (!draggingShip) return;
       window.removeEventListener("pointermove", onDragMove);
       window.removeEventListener("pointerup", onDragEnd);
+      draggingShip.ghostEl.style.display = "none";
+      const pos = getCellFromPoint(e.clientX, e.clientY);
       draggingShip.ghostEl.remove();
       clearPreview();
 
-      const pos = getCellFromPoint(e.clientX, e.clientY);
       const grid = phase === "setupA" ? shipsA : shipsB;
+      const meta = phase === "setupA" ? metaA : metaB;
 
       if (pos && canPlace(grid, pos.r, pos.c, draggingShip.len, orientation, draggingShip.id)) {
-        // 先移除舊位置（如果是從棋盤上拖移重新調整）
         for (let r = 0; r < SIZE; r++) {
           for (let c = 0; c < SIZE; c++) {
             if (grid[r][c] === draggingShip.id) grid[r][c] = null;
           }
         }
-        // 放入新位置
         for (let i = 0; i < draggingShip.len; i++) {
           const nr = orientation === "H" ? pos.r : pos.r + i;
           const nc = orientation === "H" ? pos.c + i : pos.c;
           grid[nr][nc] = draggingShip.id;
         }
+        meta[draggingShip.id] = { r: pos.r, c: pos.c, len: draggingShip.len, dir: orientation };
         const dockItem = dockShips.find(s => s.id === draggingShip.id);
         if (dockItem) dockItem.placed = true;
         playPlaceSound();
@@ -900,20 +923,43 @@
 
       unplaced.forEach(s => {
         const shipEl = document.createElement("div");
-        shipEl.className = "dock-ship" + (orientation === "V" ? " vertical" : "");
-        for (let i = 0; i < s.len; i++) {
-          const seg = document.createElement("div");
-          seg.className = "dock-seg";
-          shipEl.appendChild(seg);
-        }
-        shipEl.addEventListener("pointerdown", e => startDrag(e, s, false));
+        shipEl.className = "dock-ship";
+        const segPx = 38;
+        shipEl.style.width = orientation === "H" ? `${s.len * segPx}px` : `${segPx}px`;
+        shipEl.style.height = orientation === "H" ? `${segPx}px` : `${s.len * segPx}px`;
+        shipEl.innerHTML = createShipSVG(s.len, orientation);
+        shipEl.addEventListener("pointerdown", e => startDrag(e, s));
         dockEl.appendChild(shipEl);
       });
     }
 
-    // ====== 4. 畫面渲染 ======
+    // 畫出棋盤上完整的一體成型戰艦
+    function renderBoardShipsOverlay(meta) {
+      const overlay = document.getElementById("ship-overlay");
+      overlay.innerHTML = "";
+      const cellPercent = 100 / SIZE;
+
+      Object.entries(meta).forEach(([id, info]) => {
+        const el = document.createElement("div");
+        el.className = "board-ship";
+        el.style.top = `${info.r * cellPercent}%`;
+        el.style.left = `${info.c * cellPercent}%`;
+        el.style.width = info.dir === "H" ? `${info.len * cellPercent}%` : `${cellPercent}%`;
+        el.style.height = info.dir === "H" ? `${cellPercent}%` : `${info.len * cellPercent}%`;
+        el.style.padding = "4px";
+        el.innerHTML = createShipSVG(info.len, info.dir);
+        const sObj = dockShips.find(s => s.id === parseInt(id, 10));
+        if (sObj) {
+          el.addEventListener("pointerdown", e => startDrag(e, sObj));
+        }
+        overlay.appendChild(el);
+      });
+    }
+
+    // ====== 5. 畫面渲染 ======
     function render() {
       const boardEl = document.getElementById("board");
+      const overlay = document.getElementById("ship-overlay");
       const banner = document.getElementById("status-banner");
       const setupPanel = document.getElementById("setup-panel");
       const turnBadge = document.getElementById("turn-badge");
@@ -921,6 +967,7 @@
       const scoreB = document.getElementById("score-b");
 
       boardEl.innerHTML = "";
+      overlay.innerHTML = "";
       boardEl.className = `board size-${SIZE}`;
       boardEl.style.gridTemplateColumns = `repeat(${SIZE}, 1fr)`;
       boardEl.style.gridTemplateRows = `repeat(${SIZE}, 1fr)`;
@@ -935,7 +982,7 @@
 
       if (phase === "setupA" || phase === "setupB") {
         const team = phase === "setupA" ? "TEAM A" : "TEAM B";
-        const grid = phase === "setupA" ? shipsA : shipsB;
+        const meta = phase === "setupA" ? metaA : metaB;
         setupPanel.classList.remove("hidden");
         turnBadge.textContent = `SETUP: ${team}`;
         banner.textContent = `${team}: DRAG SHIPS TO YOUR SEA! (PRESS DIR TO ROTATE)`;
@@ -943,23 +990,14 @@
 
         for (let r = 0; r < SIZE; r++) {
           for (let c = 0; c < SIZE; c++) {
-            const shipId = grid[r][c];
             const cell = document.createElement("div");
             cell.dataset.r = r;
             cell.dataset.c = c;
-            cell.className = "cell" + (shipId ? " ship" : "");
-            if (shipId) {
-              const turret = document.createElement("div");
-              turret.className = "ship-turret";
-              cell.appendChild(turret);
-              const sObj = dockShips.find(s => s.id === shipId);
-              if (sObj) {
-                cell.addEventListener("pointerdown", e => startDrag(e, sObj, true));
-              }
-            }
+            cell.className = "cell";
             boardEl.appendChild(cell);
           }
         }
+        renderBoardShipsOverlay(meta);
         return;
       }
 
@@ -1008,7 +1046,7 @@
       }
     }
 
-    // ====== 5. 答題與開砲 ======
+    // ====== 6. 答題與開砲 ======
     function onBattleClick(r, c, wordObj) {
       getAudioCtx();
       pendingTarget = { r, c, wordObj };
@@ -1036,9 +1074,8 @@
 
     function confirmSpeaking(isCorrect) {
       document.getElementById("speak-modal").classList.remove("show");
-      if (isCorrect) {
-        resolveShot();
-      } else if (players === "2p") {
+      if (isCorrect) resolveShot();
+      else if (players === "2p") {
         currentAttacker = currentAttacker === "A" ? "B" : "A";
         render();
       }
@@ -1099,11 +1136,8 @@
       const isHit = targetShips[r][c] !== null;
       targetShots[r][c] = isHit ? "hit" : "miss";
 
-      if (isHit) {
-        playExplosionSound();
-      } else {
-        playSplashSound();
-      }
+      if (isHit) playExplosionSound();
+      else playSplashSound();
 
       if (players === "cpu") {
         totalShotsCPU++;
@@ -1140,11 +1174,8 @@
       }
     }
 
-    if (players === "cpu") {
-      randomPlaceShips(shipsB);
-    } else {
-      initDock();
-    }
+    if (players === "cpu") randomPlaceShips(shipsB, metaB);
+    else initDock();
     render();
   </script>
 </body>
