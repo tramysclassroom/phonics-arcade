@@ -47,6 +47,27 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
+    #level-section {
+      margin-top: 16px;
+      padding: 14px;
+      background: #fef3c7;
+      border-radius: 14px;
+      border: 2px dashed #f59e0b;
+    }
+    .level-btn {
+      padding: 8px 16px;
+      margin: 4px;
+      border-radius: 999px;
+      border: 2px solid #d97706;
+      background: #fff;
+      color: #b45309;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .level-btn.active {
+      background: #f59e0b;
+      color: #fff;
+    }
     .btn-start {
       margin-top: 28px;
       padding: 14px 36px;
@@ -80,6 +101,14 @@
     </h2>
     <div class="grid" id="bank-list"></div>
 
+    <!-- 只有勾選長母音時才會顯示 -->
+    <div id="level-section">
+      <div style="font-weight:bold; margin-bottom:8px;">長母音難度（短母音不分難度）</div>
+      <button class="level-btn active" data-level="easy" onclick="selectLevel(this)">Easy（字尾 e）</button>
+      <button class="level-btn" data-level="hard" onclick="selectLevel(this)">Hard（其他組合）</button>
+      <button class="level-btn" data-level="all" onclick="selectLevel(this)">混合全部</button>
+    </div>
+
     <h2>2. 選擇遊戲模板</h2>
     <div class="grid" id="game-list">
       <div class="option-card active" data-game="games/gomoku.html">
@@ -96,9 +125,10 @@
   <script src="data/phonics.js"></script>
   <script>
     const bankList = document.getElementById("bank-list");
+    const levelSection = document.getElementById("level-section");
     const selectedBanks = new Set();
+    let selectedLevel = "easy";
 
-    // 讀取 phonics.js 裡的所有分類自動產生按鈕
     Object.entries(window.PHONICS_BANK).forEach(([key, data]) => {
       const card = document.createElement("div");
       card.className = "option-card active";
@@ -114,9 +144,21 @@
           selectedBanks.add(key);
           card.classList.add("active");
         }
+        updateLevelVisibility();
       });
       bankList.appendChild(card);
     });
+
+    function updateLevelVisibility() {
+      const hasLong = Array.from(selectedBanks).some(k => window.PHONICS_BANK[k]?.hasLevel);
+      levelSection.style.display = hasLong ? "block" : "none";
+    }
+
+    function selectLevel(btn) {
+      document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedLevel = btn.dataset.level;
+    }
 
     function selectAll(flag) {
       document.querySelectorAll("#bank-list .option-card").forEach(card => {
@@ -129,6 +171,7 @@
           card.classList.remove("active");
         }
       });
+      updateLevelVisibility();
     }
 
     function startGame() {
@@ -139,8 +182,10 @@
       const activeGame = document.querySelector("#game-list .option-card.active");
       const gameUrl = activeGame.dataset.game;
       const bankParam = Array.from(selectedBanks).join(",");
-      window.location.href = `${gameUrl}?bank=${bankParam}`;
+      window.location.href = `${gameUrl}?bank=${bankParam}&level=${selectedLevel}`;
     }
+
+    updateLevelVisibility();
   </script>
 </body>
 </html>
