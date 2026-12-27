@@ -34,17 +34,17 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 8px 12px;
+      padding: 6px 10px;
       touch-action: manipulation;
     }
 
     .cabinet {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1280px;
       background: var(--cabinet);
       border: 6px solid #475569;
       border-radius: 18px;
-      padding: 12px;
+      padding: 10px;
       box-shadow: 0 12px 0 #090d16, 0 20px 44px rgba(0,0,0,0.65);
       display: flex;
       flex-direction: column;
@@ -62,7 +62,7 @@
       border: 4px solid #334155;
       border-radius: 10px;
       padding: 8px 14px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .top-group {
@@ -76,7 +76,7 @@
       padding: 7px 14px;
       border-radius: 8px;
       font-family: "Press Start 2P", monospace;
-      font-size: clamp(0.65rem, 1.1vw, 0.82rem);
+      font-size: clamp(0.65rem, 1.1vw, 0.85rem);
       background: #162235;
       border: 3px solid var(--yellow);
       color: #fff;
@@ -102,15 +102,15 @@
       background: var(--green);
       border-color: #bbf7d0;
       color: #052e16;
-      font-size: 0.82rem;
-      padding: 12px 20px;
+      font-size: 0.9rem;
+      padding: 14px 24px;
     }
     .arc-btn.fail {
       background: var(--red);
       border-color: #fecdd3;
       color: #fff;
-      font-size: 0.82rem;
-      padding: 12px 20px;
+      font-size: 0.9rem;
+      padding: 14px 24px;
     }
 
     .screen {
@@ -118,7 +118,7 @@
       background: var(--screen);
       border: 5px solid #334155;
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -130,7 +130,7 @@
       font-family: "Press Start 2P", monospace;
       font-size: clamp(0.75rem, 1.45vw, 0.98rem);
       color: var(--yellow);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       text-align: center;
       line-height: 1.5;
     }
@@ -141,8 +141,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .setup-tools {
@@ -163,7 +163,7 @@
       border-radius: 10px;
       padding: 10px 18px;
       min-height: 76px;
-      width: min(92vw, 720px);
+      width: min(94vw, 760px);
     }
 
     .dock-label {
@@ -185,11 +185,11 @@
     .dock-ship:hover { transform: scale(1.06); }
     .dock-ship:active { cursor: grabbing; transform: scale(1.08); }
 
-    /* 棋盤外框（相對定位，讓戰艦 SVG 可以完整跨越格子） */
+    /* 棋盤外框：撐大至螢幕最大限度，讓後排看得更清楚 */
     .board-wrap {
       position: relative;
-      width: min(88vw, 68vh);
-      height: min(88vw, 68vh);
+      width: min(94vw, 80vh);
+      height: min(94vw, 80vh);
     }
 
     .board {
@@ -249,19 +249,21 @@
       box-shadow: inset 0 0 0 3px #fecdd3 !important;
     }
 
+    /* 棋盤單字：依格數再放大一級，後排學生超清楚 */
     .cell-word {
       font-family: "Comic Neue", "Comic Sans MS", Arial, sans-serif;
       font-weight: 700;
       color: #0f172a;
       white-space: nowrap;
-      line-height: 1.35;
+      line-height: 1.4;
       padding-bottom: 2px;
       z-index: 1;
+      letter-spacing: -0.4px;
     }
 
-    .board.size-6 .cell-word { font-size: clamp(1.05rem, 2.2vw, 2rem); }
-    .board.size-5 .cell-word { font-size: clamp(1.25rem, 2.7vw, 2.5rem); }
-    .board.size-4 .cell-word { font-size: clamp(1.5rem, 3.4vw, 3.1rem); }
+    .board.size-6 .cell-word { font-size: clamp(1.35rem, 2.8vw, 2.55rem); }
+    .board.size-5 .cell-word { font-size: clamp(1.65rem, 3.4vw, 3.15rem); }
+    .board.size-4 .cell-word { font-size: clamp(2rem, 4.2vw, 3.8rem); }
 
     /* 命中爆炸 */
     .cell.hit {
@@ -347,45 +349,46 @@
     .modal-box {
       background: #1e293b;
       border: 5px solid var(--yellow);
-      padding: 32px;
+      padding: 36px;
       border-radius: 18px;
       width: 94%;
-      max-width: 660px;
+      max-width: 720px;
       box-shadow: 0 12px 0 #090d16;
       text-align: center;
     }
 
     .modal-title {
       font-family: "Press Start 2P", monospace;
-      font-size: 1.05rem;
+      font-size: 1.2rem;
       color: var(--cyan);
-      margin: 0 0 12px;
+      margin: 0 0 14px;
     }
 
+    /* 彈窗題目再放大 */
     .big-word {
       font-family: "Comic Neue", "Comic Sans MS", Arial, sans-serif;
-      font-size: clamp(4rem, 9vw, 6rem);
+      font-size: clamp(4.8rem, 11vw, 7rem);
       font-weight: 700;
       color: #0f172a;
       background: #fffbeb;
       border: 4px solid #fde68a;
       border-radius: 14px;
-      padding: 16px 26px;
-      margin: 14px 0;
+      padding: 18px 28px;
+      margin: 16px 0;
       line-height: 1.25;
     }
 
     .choices {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 20px;
+      gap: 16px;
+      margin-top: 22px;
     }
 
     .choice-btn {
       font-family: "Comic Neue", "Comic Sans MS", Arial, sans-serif;
-      padding: 18px 12px;
-      font-size: clamp(1.8rem, 3.8vw, 2.5rem);
+      padding: 22px 14px;
+      font-size: clamp(2.2rem, 4.5vw, 3.1rem);
       font-weight: 700;
       border: 4px solid #94a3b8;
       border-radius: 12px;
@@ -399,7 +402,7 @@
       display: flex;
       justify-content: center;
       gap: 16px;
-      margin-top: 22px;
+      margin-top: 24px;
       flex-wrap: wrap;
     }
 
@@ -459,7 +462,7 @@
     <div class="modal-box">
       <h2 class="modal-title">READ TO FIRE!</h2>
       <div class="big-word" id="s-word">cake</div>
-      <button class="arc-btn blue" id="s-speak-btn" style="font-size:0.85rem; padding:12px 20px;">HEAR WORD</button>
+      <button class="arc-btn blue" id="s-speak-btn" style="font-size:0.9rem; padding:14px 22px;">HEAR WORD</button>
       <div class="action-row">
         <button class="arc-btn ok" onclick="confirmSpeaking(true)">FIRE!</button>
         <button class="arc-btn fail" onclick="confirmSpeaking(false)">PASS</button>
@@ -478,22 +481,20 @@
         <line x1="50" y1="6" x2="50" y2="94" stroke="#38bdf8" stroke-width="3"/>
         <line x1="6" y1="50" x2="94" y2="50" stroke="#38bdf8" stroke-width="3"/>
       </svg>
-      <button class="arc-btn blue" id="l-speak-btn" style="font-size:0.85rem; padding:12px 20px;">LISTEN AGAIN</button>
+      <button class="arc-btn blue" id="l-speak-btn" style="font-size:0.9rem; padding:14px 22px;">LISTEN AGAIN</button>
       <div class="choices" id="l-choices"></div>
-      <p id="l-feedback" style="font-family:'Comic Neue','Comic Sans MS',sans-serif; font-weight:700; font-size:1.7rem; min-height:32px; margin:16px 0 0;"></p>
+      <p id="l-feedback" style="font-family:'Comic Neue','Comic Sans MS',sans-serif; font-weight:700; font-size:1.9rem; min-height:36px; margin:16px 0 0;"></p>
     </div>
   </div>
 
   <script src="../data/phonics.js?v=3"></script>
   <script>
-    // ====== 1. 自繪俯視戰艦 SVG（比照參考圖造型） ======
+    // ====== 1. 自繪俯視戰艦 SVG ======
     function createShipSVG(len, dir) {
-      // 基準是「直向」戰艦：船頭朝上、尖頭微寬中段、圓平船尾
       const isH = dir === "H";
       const w = 100;
       const h = len * 100;
 
-      // 依格子長度畫對應的砲塔與艦橋細節
       let details = "";
       if (len === 2) {
         details = `
@@ -525,7 +526,6 @@
         Q 28,38 42,10 Z
       `;
 
-      // 如果是橫向，旋轉 SVG 畫布
       const vbW = isH ? h : w;
       const vbH = isH ? w : h;
       const transform = isH ? `transform="translate(${h}, 0) rotate(90)"` : "";
@@ -723,8 +723,7 @@
 
     let shipsA = emptyGrid();
     let shipsB = emptyGrid();
-    // 記錄每艘已放置戰艦的起點與方向，方便畫出一體成型 SVG
-    let metaA = {}; // { [id]: { r, c, len, dir } }
+    let metaA = {};
     let metaB = {};
 
     let shotsOnA = emptyGrid();
@@ -860,7 +859,6 @@
       draggingShip.ghostEl.style.top = `${e.clientY}px`;
 
       clearPreview();
-      // 暫時隱藏 ghost 以取得底下的格子
       draggingShip.ghostEl.style.display = "none";
       const pos = getCellFromPoint(e.clientX, e.clientY);
       draggingShip.ghostEl.style.display = "block";
@@ -933,7 +931,6 @@
       });
     }
 
-    // 畫出棋盤上完整的一體成型戰艦
     function renderBoardShipsOverlay(meta) {
       const overlay = document.getElementById("ship-overlay");
       overlay.innerHTML = "";
