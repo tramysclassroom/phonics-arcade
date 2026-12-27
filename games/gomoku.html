@@ -22,16 +22,34 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       width: 100%;
     }
+    .score-board {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 3px solid #f59e0b;
+      font-size: 1.4rem;
+      font-weight: bold;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+    .score-num {
+      color: #d97706;
+      font-size: 1.7rem;
+      min-width: 24px;
+      display: inline-block;
+    }
     .turn-badge {
-      padding: 10px 26px;
+      padding: 10px 24px;
       border-radius: 999px;
       font-weight: bold;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       background: #1e293b;
       color: #fff;
       box-shadow: 0 3px 8px rgba(0,0,0,0.15);
@@ -41,38 +59,39 @@
       color: #1e293b;
       border: 3px solid #1e293b;
     }
-    .mode-tag {
-      padding: 8px 16px;
-      border-radius: 12px;
-      background: #ede9fe;
-      color: #6d28d9;
+    .rule-tag {
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: #dbeafe;
+      color: #1d4ed8;
       font-weight: bold;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
     }
     .btn {
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 12px;
       border: none;
       background: #3b82f6;
       color: #fff;
       font-weight: bold;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       cursor: pointer;
     }
     .btn.secondary { background: #64748b; }
+    .btn.warn { background: #f59e0b; }
     .btn.ok { background: #10b981; font-size: 1.35rem; padding: 14px 28px; }
     .btn.fail { background: #ef4444; font-size: 1.35rem; padding: 14px 28px; }
 
-    /* 大屏友善棋盤：依螢幕高度與寬度自動撐到最大 */
+    /* 大屏友善棋盤 */
     .board {
       display: grid;
-      gap: 4px;
+      gap: 6px;
       background: #b45309;
-      padding: 8px;
-      border-radius: 16px;
+      padding: 10px;
+      border-radius: 18px;
       box-shadow: 0 10px 28px rgba(0,0,0,0.18);
-      width: min(94vw, 82vh);
-      height: min(94vw, 82vh);
+      width: min(92vw, 78vh);
+      height: min(92vw, 78vh);
     }
     .cell {
       background: #fff8e7;
@@ -80,17 +99,15 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      border-radius: 8px;
+      border-radius: 10px;
       position: relative;
-      padding: 2px;
+      padding: 4px;
       user-select: none;
-      transition: background 0.15s, transform 0.1s;
+      transition: background 0.15s;
     }
-    .cell:hover {
-      background: #fde68a;
-    }
+    .cell:hover { background: #fde68a; }
     .cell-word {
-      font-size: clamp(1rem, 2.5vw, 2.1rem);
+      font-size: clamp(1.25rem, 3.2vw, 2.7rem);
       font-weight: bold;
       color: #1e293b;
       line-height: 1.1;
@@ -103,9 +120,6 @@
       border-radius: 50%;
       box-shadow: 0 4px 10px rgba(0,0,0,0.35);
       position: absolute;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .stone.black { background: radial-gradient(circle at 30% 30%, #475569, #0f172a); }
     .stone.white { background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1); border: 2px solid #94a3b8; }
@@ -165,9 +179,15 @@
 <body>
   <div class="top-bar">
     <button class="btn secondary" onclick="location.href='../index.html'">⬅ 回設定頁</button>
-    <div id="mode-tag" class="mode-tag">🗣️ Speaking</div>
+    <div class="score-board">
+      <span>⚫ 黑子 <span id="score-black" class="score-num">0</span></span>
+      <span style="color:#94a3b8;">：</span>
+      <span><span id="score-white" class="score-num">0</span> 白子 ⚪</span>
+    </div>
     <div id="turn-badge" class="turn-badge">輪到：黑子 ⚫</div>
-    <button class="btn" onclick="initBoard()">重新開始</button>
+    <div id="rule-tag" class="rule-tag">連 4 子獲勝</div>
+    <button class="btn" onclick="initBoard()">下一局</button>
+    <button class="btn warn" onclick="resetScores()">歸零比分</button>
   </div>
 
   <div class="board" id="board"></div>
@@ -198,22 +218,21 @@
 
   <script src="../data/phonics.js"></script>
   <script>
-    const SIZE = 7; // 7x7 大屏格子超大、後排也超清楚（如需 9x9 可改為 9）
+    let SIZE = 5;
+    let WIN_COUNT = 4;
     let boardState = [];
     let cellWords = [];
     let currentPlayer = "black";
     let gameOver = false;
     let pendingMove = null;
     let wordPool = [];
+    let scores = { black: 0, white: 0 };
 
     // 讀取網址參數
     const params = new URLSearchParams(window.location.search);
     const bankKeys = (params.get("bank") || "short_o,short_u,long_o,long_u").split(",");
     const level = params.get("level") || "easy";
-    const mode = params.get("mode") || "speaking"; // speaking 或 listening
-
-    document.getElementById("mode-tag").textContent =
-      mode === "speaking" ? "🗣️ Speaking 口說模式" : "🎧 Listening 聽力模式";
+    const mode = params.get("mode") || "speaking";
 
     bankKeys.forEach(k => {
       const bank = window.PHONICS_BANK[k];
@@ -229,6 +248,38 @@
       }
     });
 
+    // 去除可能重複的單字
+    const uniqueMap = new Map();
+    wordPool.forEach(w => uniqueMap.set(w.word, w));
+    wordPool = Array.from(uniqueMap.values());
+
+    // 依單字數量自動決定不重複的最適合棋盤大小
+    if (mode === "speaking") {
+      if (wordPool.length >= 25) {
+        SIZE = 5; WIN_COUNT = 4;
+      } else if (wordPool.length >= 16) {
+        SIZE = 4; WIN_COUNT = 4;
+      } else {
+        SIZE = 3; WIN_COUNT = 3;
+      }
+    } else {
+      SIZE = 7; WIN_COUNT = 5;
+    }
+
+    document.getElementById("rule-tag").textContent =
+      `${mode === "speaking" ? "🗣️ Speaking" : "🎧 Listening"}｜${SIZE}×${SIZE} 連 ${WIN_COUNT} 子勝`;
+
+    function updateScoreUI() {
+      document.getElementById("score-black").textContent = scores.black;
+      document.getElementById("score-white").textContent = scores.white;
+    }
+
+    function resetScores() {
+      scores = { black: 0, white: 0 };
+      updateScoreUI();
+      initBoard();
+    }
+
     function initBoard() {
       const boardEl = document.getElementById("board");
       boardEl.innerHTML = "";
@@ -241,15 +292,13 @@
       gameOver = false;
       updateTurnBadge();
 
-      // 幫 Speaking 模式把單字均勻洗牌填滿棋盤
-      let shuffled = [];
+      // Speaking 模式：每個單字洗牌後只放一次，絕不重複
+      const shuffled = [...wordPool].sort(() => Math.random() - 0.5);
+
       for (let i = 0; i < SIZE * SIZE; i++) {
-        if (shuffled.length === 0) {
-          shuffled = [...wordPool].sort(() => Math.random() - 0.5);
-        }
         const r = Math.floor(i / SIZE);
         const c = i % SIZE;
-        const wordObj = shuffled.pop();
+        const wordObj = shuffled[i % shuffled.length];
         cellWords[r][c] = wordObj;
 
         const cell = document.createElement("div");
@@ -375,11 +424,22 @@
 
       if (checkWin(r, c, currentPlayer)) {
         gameOver = true;
+        scores[currentPlayer]++;
+        updateScoreUI();
         setTimeout(() => {
-          alert(`${currentPlayer === "black" ? "黑子 ⚫" : "白子 ⚪"} 獲勝！`);
+          alert(`🎉 ${currentPlayer === "black" ? "黑子 ⚫" : "白子 ⚪"} 獲勝！+1 分`);
         }, 120);
         return;
       }
+
+      // 判斷是否平手
+      const isFull = boardState.flat().every(cell => cell !== null);
+      if (isFull) {
+        gameOver = true;
+        setTimeout(() => alert("🤝 平手！再來一局！"), 120);
+        return;
+      }
+
       currentPlayer = currentPlayer === "black" ? "white" : "black";
       updateTurnBadge();
     }
@@ -388,17 +448,17 @@
       const dirs = [[1,0],[0,1],[1,1],[1,-1]];
       for (const [dr, dc] of dirs) {
         let count = 1;
-        for (let i = 1; i < 5; i++) {
+        for (let i = 1; i < WIN_COUNT; i++) {
           const nr = r + dr * i, nc = c + dc * i;
           if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && boardState[nr][nc] === player) count++;
           else break;
         }
-        for (let i = 1; i < 5; i++) {
+        for (let i = 1; i < WIN_COUNT; i++) {
           const nr = r - dr * i, nc = c - dc * i;
           if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && boardState[nr][nc] === player) count++;
           else break;
         }
-        if (count >= 5) return true;
+        if (count >= WIN_COUNT) return true;
       }
       return false;
     }
