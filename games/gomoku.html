@@ -253,7 +253,7 @@
     wordPool.forEach(w => uniqueMap.set(w.word, w));
     wordPool = Array.from(uniqueMap.values());
 
-    // 依單字數量自動決定不重複的最適合棋盤大小
+    // 依單字數量自動決定最適合的棋盤大小
     if (mode === "speaking") {
       if (wordPool.length >= 25) {
         SIZE = 5; WIN_COUNT = 4;
@@ -292,21 +292,26 @@
       gameOver = false;
       updateTurnBadge();
 
-      // Speaking 模式：每個單字洗牌後只放一次，絕不重複
+      // Speaking 模式：每個單字洗牌後只放一次，超過題數就顯示 ★ 自由格，絕不重複
       const shuffled = [...wordPool].sort(() => Math.random() - 0.5);
 
       for (let i = 0; i < SIZE * SIZE; i++) {
         const r = Math.floor(i / SIZE);
         const c = i % SIZE;
-        const wordObj = shuffled[i % shuffled.length];
+        const wordObj = i < shuffled.length ? shuffled[i] : null;
         cellWords[r][c] = wordObj;
 
         const cell = document.createElement("div");
         cell.className = "cell";
-        if (mode === "speaking" && wordObj) {
+        if (mode === "speaking") {
           const span = document.createElement("span");
           span.className = "cell-word";
-          span.textContent = wordObj.word;
+          if (wordObj) {
+            span.textContent = wordObj.word;
+          } else {
+            span.textContent = "★";
+            span.style.color = "#f59e0b";
+          }
           cell.appendChild(span);
         }
         cell.onclick = () => onCellClick(r, c, cell);
@@ -334,7 +339,11 @@
       pendingMove = { r, c, cellEl };
 
       if (mode === "speaking") {
-        openSpeakingModal(cellWords[r][c]);
+        if (cellWords[r][c]) {
+          openSpeakingModal(cellWords[r][c]);
+        } else {
+          placeStone(); // 點到 ★ 自由格直接放棋子
+        }
       } else {
         openListeningModal();
       }
