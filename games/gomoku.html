@@ -34,17 +34,17 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 10px 14px;
+      padding: 8px 12px;
     }
 
     /* 遊戲機台外框 */
     .cabinet {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1180px;
       background: var(--cabinet);
       border: 6px solid #475569;
       border-radius: 18px;
-      padding: 14px;
+      padding: 12px;
       box-shadow:
         0 12px 0 #090d16,
         0 20px 44px rgba(0, 0, 0, 0.65);
@@ -64,8 +64,8 @@
       background: #09131c;
       border: 4px solid #334155;
       border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
+      padding: 8px 14px;
+      margin-bottom: 10px;
     }
 
     .top-group {
@@ -80,24 +80,24 @@
       align-items: center;
       gap: 12px;
       background: #162235;
-      padding: 6px 16px;
+      padding: 6px 14px;
       border-radius: 8px;
       border: 3px solid var(--yellow);
       font-family: "Press Start 2P", monospace;
-      font-size: clamp(0.75rem, 1.3vw, 0.95rem);
+      font-size: clamp(0.7rem, 1.2vw, 0.9rem);
       color: #fff;
     }
 
     .score-num {
       color: var(--yellow);
-      font-size: clamp(1rem, 1.8vw, 1.3rem);
+      font-size: clamp(0.95rem, 1.6vw, 1.25rem);
     }
 
     .turn-badge {
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 8px;
       font-family: "Press Start 2P", monospace;
-      font-size: clamp(0.7rem, 1.2vw, 0.88rem);
+      font-size: clamp(0.68rem, 1.1vw, 0.85rem);
       background: #0f172a;
       color: var(--cyan);
       border: 3px solid var(--cyan);
@@ -110,19 +110,19 @@
     }
 
     .rule-tag {
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 6px;
       background: rgba(56, 189, 248, 0.14);
       color: #7dd3fc;
       border: 2px solid #38bdf8;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       letter-spacing: 1px;
     }
 
     .arc-btn {
       font-family: "Press Start 2P", monospace;
-      font-size: 0.7rem;
-      padding: 10px 14px;
+      font-size: 0.68rem;
+      padding: 9px 12px;
       border-radius: 8px;
       border: 3px solid #94a3b8;
       background: #334155;
@@ -146,15 +146,15 @@
       background: var(--green);
       border-color: #bbf7d0;
       color: #052e16;
-      font-size: 0.9rem;
-      padding: 16px 24px;
+      font-size: 1rem;
+      padding: 18px 28px;
     }
     .arc-btn.fail {
       background: var(--red);
       border-color: #fecdd3;
       color: #fff;
-      font-size: 0.9rem;
-      padding: 16px 24px;
+      font-size: 1rem;
+      padding: 18px 28px;
     }
 
     /* CRT 螢幕與棋盤容器 */
@@ -163,7 +163,7 @@
       background: var(--screen);
       border: 5px solid #334155;
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -185,7 +185,7 @@
       pointer-events: none;
     }
 
-    /* 大屏友善棋盤 */
+    /* 大屏友善棋盤：拉寬到盡可能撐滿螢幕 */
     .board {
       display: grid;
       gap: 6px;
@@ -193,8 +193,8 @@
       padding: 8px;
       border-radius: 12px;
       border: 3px solid var(--yellow);
-      width: min(88vw, 76vh);
-      height: min(88vw, 76vh);
+      width: min(92vw, 82vh);
+      height: min(92vw, 82vh);
       z-index: 1;
     }
 
@@ -206,7 +206,7 @@
       cursor: pointer;
       border-radius: 8px;
       position: relative;
-      padding: 4px;
+      padding: 2px;
       user-select: none;
       box-shadow: inset 0 -3px 0 #fde68a;
       transition: background 0.12s, transform 0.08s;
@@ -216,22 +216,26 @@
       background: #fef08a;
     }
 
-    /* 題目單字：強制使用學生最容易辨識的圓體字型 */
+    /* 題目單字：依棋盤格數自動放大到後排超清楚 */
     .cell-word {
       font-family: "Comic Neue", "Comic Sans MS", Arial, sans-serif;
-      font-size: clamp(0.9rem, 2vw, 1.8rem);
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.4;
+      line-height: 1.35;
       padding-bottom: 2px;
       text-align: center;
       white-space: nowrap;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
     }
 
+    .board.size-6 .cell-word { font-size: clamp(1.15rem, 2.55vw, 2.35rem); }
+    .board.size-5 .cell-word { font-size: clamp(1.35rem, 3.1vw, 2.9rem); }
+    .board.size-4 .cell-word { font-size: clamp(1.6rem, 3.8vw, 3.4rem); }
+    .board.size-3 .cell-word { font-size: clamp(2rem, 4.8vw, 4.2rem); }
+
     .stone {
-      width: 80%;
-      height: 80%;
+      width: 82%;
+      height: 82%;
       border-radius: 50%;
       position: absolute;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
@@ -247,12 +251,12 @@
       border: 3px solid #f59e0b;
     }
 
-    /* 彈窗（機台外框＋學生易讀大字） */
+    /* 彈窗（機台外框＋學生易讀超大字） */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(9, 13, 22, 0.8);
+      background: rgba(9, 13, 22, 0.82);
       align-items: center;
       justify-content: center;
       z-index: 30;
@@ -263,47 +267,47 @@
     .modal-box {
       background: #1e293b;
       border: 5px solid var(--yellow);
-      padding: 30px;
+      padding: 34px;
       border-radius: 18px;
-      width: 92%;
-      max-width: 600px;
+      width: 94%;
+      max-width: 680px;
       box-shadow: 0 12px 0 #090d16;
       text-align: center;
     }
 
     .modal-title {
       font-family: "Press Start 2P", monospace;
-      font-size: 1rem;
+      font-size: 1.15rem;
       color: var(--cyan);
-      margin: 0 0 10px;
+      margin: 0 0 12px;
     }
 
     .big-word {
       font-family: "Comic Neue", "Comic Sans MS", Arial, sans-serif;
-      font-size: clamp(3.5rem, 8vw, 5.2rem);
+      font-size: clamp(4.2rem, 10vw, 6.2rem);
       font-weight: 700;
       color: #0f172a;
       background: #fffbeb;
       border: 4px solid #fde68a;
       border-radius: 14px;
-      padding: 12px 24px;
-      margin: 14px 0;
-      line-height: 1.3;
+      padding: 16px 28px;
+      margin: 16px 0;
+      line-height: 1.25;
     }
 
-    .emoji { font-size: 4.5rem; margin: 6px 0; }
+    .emoji { font-size: 5rem; margin: 6px 0; }
 
     .choices {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 20px;
+      gap: 16px;
+      margin-top: 22px;
     }
 
     .choice-btn {
       font-family: "Comic Neue", "Comic Sans MS", Arial, sans-serif;
-      padding: 18px 12px;
-      font-size: 2.1rem;
+      padding: 20px 14px;
+      font-size: clamp(2rem, 4vw, 2.8rem);
       font-weight: 700;
       border: 4px solid #94a3b8;
       border-radius: 12px;
@@ -322,7 +326,7 @@
       display: flex;
       justify-content: center;
       gap: 16px;
-      margin-top: 22px;
+      margin-top: 24px;
       flex-wrap: wrap;
     }
   </style>
@@ -358,9 +362,9 @@
     <div class="modal-box">
       <h2 class="modal-title">LISTEN & CHOOSE!</h2>
       <div class="emoji" id="l-emoji">🐶</div>
-      <button class="arc-btn blue" id="l-speak-btn" style="font-size:0.85rem; padding:12px 20px;">🔊 LISTEN AGAIN</button>
+      <button class="arc-btn blue" id="l-speak-btn" style="font-size:0.9rem; padding:12px 22px;">🔊 LISTEN AGAIN</button>
       <div class="choices" id="l-choices"></div>
-      <p id="l-feedback" style="font-family:'Comic Neue','Comic Sans MS',sans-serif; font-weight:700; font-size:1.5rem; min-height:32px; margin:16px 0 0;"></p>
+      <p id="l-feedback" style="font-family:'Comic Neue','Comic Sans MS',sans-serif; font-weight:700; font-size:1.75rem; min-height:36px; margin:18px 0 0;"></p>
     </div>
   </div>
 
@@ -369,7 +373,7 @@
     <div class="modal-box">
       <h2 class="modal-title">READ IT ALOUD!</h2>
       <div class="big-word" id="s-word">bone</div>
-      <button class="arc-btn blue" id="s-speak-btn" style="font-size:0.85rem; padding:12px 20px;">🔊 HEAR WORD</button>
+      <button class="arc-btn blue" id="s-speak-btn" style="font-size:0.9rem; padding:12px 22px;">🔊 HEAR WORD</button>
       <div class="action-row">
         <button class="arc-btn ok" onclick="confirmSpeaking(true)">⭕ CORRECT!</button>
         <button class="arc-btn fail" onclick="confirmSpeaking(false)">❌ PASS TURN</button>
@@ -443,6 +447,7 @@
     function initBoard() {
       const boardEl = document.getElementById("board");
       boardEl.innerHTML = "";
+      boardEl.className = `board size-${SIZE}`;
       boardEl.style.gridTemplateColumns = `repeat(${SIZE}, 1fr)`;
       boardEl.style.gridTemplateRows = `repeat(${SIZE}, 1fr)`;
 
