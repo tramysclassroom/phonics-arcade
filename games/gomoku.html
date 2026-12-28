@@ -37,7 +37,6 @@
       padding: 8px 12px;
     }
 
-    /* 遊戲機台外框 */
     .cabinet {
       width: 100%;
       max-width: 1180px;
@@ -53,7 +52,6 @@
       align-items: center;
     }
 
-    /* 頂部機台資訊列 */
     .top-bar {
       width: 100%;
       display: flex;
@@ -157,7 +155,6 @@
       padding: 18px 28px;
     }
 
-    /* CRT 螢幕與棋盤容器 */
     .screen {
       width: 100%;
       background: var(--screen);
@@ -185,7 +182,6 @@
       pointer-events: none;
     }
 
-    /* 大屏友善棋盤：拉寬到盡可能撐滿螢幕 */
     .board {
       display: grid;
       gap: 6px;
@@ -216,7 +212,6 @@
       background: #fef08a;
     }
 
-    /* 題目單字：依棋盤格數自動放大到後排超清楚 */
     .cell-word {
       font-family: "Comic Neue", "Comic Sans MS", Arial, sans-serif;
       font-weight: 700;
@@ -251,7 +246,6 @@
       border: 3px solid #f59e0b;
     }
 
-    /* 彈窗（機台外框＋學生易讀超大字） */
     .modal {
       display: none;
       position: fixed;
@@ -335,7 +329,7 @@
   <div class="cabinet">
     <div class="top-bar">
       <div class="top-group">
-        <button class="arc-btn" onclick="location.href='../index.html'">◀ BACK</button>
+        <button class="arc-btn" onclick="goBackToSetup()">◀ BACK</button>
         <div class="score-board">
           <span>BLK <span id="score-black" class="score-num">0</span></span>
           <span style="color:#64748b;">:</span>
@@ -394,9 +388,15 @@
     let scores = { black: 0, white: 0 };
 
     const params = new URLSearchParams(window.location.search);
-    const bankKeys = (params.get("bank") || "short_o,short_u,long_o,long_u").split(",");
+    const bankParam = params.get("bank") || "short_o,short_u,long_o,long_u";
+    const bankKeys = bankParam.split(",");
     const level = params.get("level") || "easy";
     const mode = params.get("mode") || "speaking";
+
+    // 回到 Step 2 並保留剛剛的題庫、難度與模式設定
+    function goBackToSetup() {
+      window.location.href = `../index.html?step=2&game=Gomoku&bank=${encodeURIComponent(bankParam)}&level=${encodeURIComponent(level)}&mode=${encodeURIComponent(mode)}`;
+    }
 
     bankKeys.forEach(k => {
       const bank = window.PHONICS_BANK[k];
