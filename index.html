@@ -151,14 +151,8 @@
       user-select: none;
     }
 
-    .nav-arrow:hover {
-      background: #334155;
-    }
-
-    .nav-arrow:active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #090d16;
-    }
+    .nav-arrow:hover { background: #334155; }
+    .nav-arrow:active { transform: translateY(4px); box-shadow: 0 2px 0 #090d16; }
 
     .carousel-viewport {
       flex: 1;
@@ -170,9 +164,7 @@
       padding: 6px 2px 14px;
     }
 
-    .carousel-viewport::-webkit-scrollbar {
-      display: none;
-    }
+    .carousel-viewport::-webkit-scrollbar { display: none; }
 
     .game-track {
       display: flex;
@@ -194,14 +186,8 @@
     }
 
     @media (max-width: 680px) {
-      .cartridge {
-        flex: 0 0 100%;
-      }
-      .nav-arrow {
-        width: 44px;
-        height: 70px;
-        font-size: 1rem;
-      }
+      .cartridge { flex: 0 0 100%; }
+      .nav-arrow { width: 44px; height: 70px; font-size: 1rem; }
     }
 
     .cartridge:hover {
@@ -289,34 +275,12 @@
       user-select: none;
     }
 
-    .arc-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #090d16;
-    }
-
-    .arc-btn.active {
-      background: #0284c7;
-      border-color: #bae6fd;
-      color: #fff;
-    }
-
-    .arc-btn.level.active {
-      background: #d97706;
-      border-color: #fde68a;
-      color: #fff;
-    }
-
-    .arc-btn.mode.active {
-      background: #7c3aed;
-      border-color: #ddd6fe;
-      color: #fff;
-    }
-
-    .arc-btn.bs.active {
-      background: #be123c;
-      border-color: #fecdd3;
-      color: #fff;
-    }
+    .arc-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #090d16; }
+    .arc-btn.active { background: #0284c7; border-color: #bae6fd; color: #fff; }
+    .arc-btn.level.active { background: #d97706; border-color: #fde68a; color: #fff; }
+    .arc-btn.mode.active { background: #7c3aed; border-color: #ddd6fe; color: #fff; }
+    .arc-btn.bs.active { background: #be123c; border-color: #fecdd3; color: #fff; }
+    .arc-btn.hp.active { background: #dc2626; border-color: #fecaca; color: #fff; }
 
     .mini-btn {
       font-family: "VT323", monospace;
@@ -365,17 +329,10 @@
     }
 
     .btn-start:hover { background: #4ade80; }
-    .btn-start:active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #14532d;
-    }
+    .btn-start:active { transform: translateY(4px); box-shadow: 0 2px 0 #14532d; }
 
-    .blink {
-      animation: blink 1.1s steps(2, start) infinite;
-    }
-    @keyframes blink {
-      to { visibility: hidden; }
-    }
+    .blink { animation: blink 1.1s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
   </style>
 </head>
 <body>
@@ -386,7 +343,7 @@
     </div>
 
     <div class="screen">
-      <!-- STEP 1: SELECT GAME (左右箭頭滑動版) -->
+      <!-- STEP 1: SELECT GAME -->
       <div id="step-game">
         <div class="screen-header">
           <div class="step-title">STEP 1: SELECT GAME</div>
@@ -448,18 +405,29 @@
             </div>
           </div>
 
-          <div class="section-label">3. MODE</div>
+          <div class="section-label" id="mode-section-label">3. MODE</div>
           <div class="chip-row" id="mode-list">
-            <button class="arc-btn mode active" data-mode="speaking" onclick="selectMode(this)">🗣️ SPEAKING</button>
-            <button class="arc-btn mode" data-mode="listening" onclick="selectMode(this)">🎧 LISTENING</button>
+            <button class="arc-btn mode active" data-mode="speaking" onclick="selectMode(this)">SPEAKING</button>
+            <button class="arc-btn mode" data-mode="listening" onclick="selectMode(this)">LISTENING</button>
+          </div>
+
+          <!-- Fighter 專屬設定：幾題 K.O. -->
+          <div id="fighter-options" class="hidden">
+            <div class="section-label">4. HITS TO K.O.</div>
+            <div class="chip-row">
+              <button class="arc-btn hp" data-hp="3" onclick="selectHP(this)">3 HITS (FAST)</button>
+              <button class="arc-btn hp active" data-hp="5" onclick="selectHP(this)">5 HITS (STANDARD)</button>
+              <button class="arc-btn hp" data-hp="7" onclick="selectHP(this)">7 HITS (PRO)</button>
+              <button class="arc-btn hp" data-hp="10" onclick="selectHP(this)">10 HITS (LONG)</button>
+            </div>
           </div>
 
           <!-- Battleship 專屬設定 -->
           <div id="battleship-options" class="hidden">
             <div class="section-label">4. PLAY MODE</div>
             <div class="chip-row">
-              <button class="arc-btn bs active" data-players="cpu" onclick="selectPlayers(this)">🤖 VS COMPUTER</button>
-              <button class="arc-btn bs" data-players="2p" onclick="selectPlayers(this)">⚔️ 2 TEAMS (PLACE SHIPS)</button>
+              <button class="arc-btn bs active" data-players="cpu" onclick="selectPlayers(this)">VS COMPUTER</button>
+              <button class="arc-btn bs" data-players="2p" onclick="selectPlayers(this)">2 TEAMS (PLACE SHIPS)</button>
             </div>
 
             <div class="section-label">5. GRID SIZE</div>
@@ -522,13 +490,14 @@
     viewport.addEventListener("scroll", updateDots);
     buildDots();
 
-    // ====== 原本的遊戲設定邏輯 ======
+    // ====== 遊戲設定邏輯 ======
     let chosenGameName = "Gomoku";
     let chosenGameUrl = "games/gomoku.html";
     let selectedLevel = "easy";
     let selectedMode = "speaking";
     let selectedPlayers = "cpu";
     let selectedSize = "5";
+    let selectedHP = "5";
     const selectedBanks = new Set();
 
     const stepGame = document.getElementById("step-game");
@@ -536,6 +505,7 @@
     const bankList = document.getElementById("bank-list");
     const levelSection = document.getElementById("level-section");
     const bsOptions = document.getElementById("battleship-options");
+    const fighterOptions = document.getElementById("fighter-options");
 
     Object.entries(window.PHONICS_BANK).forEach(([key, data]) => {
       const btn = document.createElement("button");
@@ -561,11 +531,8 @@
       chosenGameName = name;
       chosenGameUrl = url;
       document.getElementById("selected-game-badge").textContent = `GAME: ${name.toUpperCase()}`;
-      if (name === "Battleship") {
-        bsOptions.classList.remove("hidden");
-      } else {
-        bsOptions.classList.add("hidden");
-      }
+      bsOptions.classList.toggle("hidden", name !== "Battleship");
+      fighterOptions.classList.toggle("hidden", name !== "Fighter");
       stepGame.classList.add("hidden");
       stepSetup.classList.remove("hidden");
     }
@@ -604,6 +571,12 @@
       selectedSize = btn.dataset.size;
     }
 
+    function selectHP(btn) {
+      document.querySelectorAll("[data-hp]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedHP = btn.dataset.hp;
+    }
+
     function selectAll(flag) {
       document.querySelectorAll("#bank-list .arc-btn").forEach(btn => {
         const key = btn.dataset.bank;
@@ -627,9 +600,18 @@
       let url = `${chosenGameUrl}?bank=${bankParam}&level=${selectedLevel}&mode=${selectedMode}`;
       if (chosenGameName === "Battleship") {
         url += `&players=${selectedPlayers}&size=${selectedSize}`;
+      } else if (chosenGameName === "Fighter") {
+        url += `&hp=${selectedHP}`;
       }
       window.location.href = url;
     }
+
+    // ★ 支援從遊戲按 BACK 直接回到 STEP 2
+    const initParams = new URLSearchParams(window.location.search);
+    const setupTarget = initParams.get("setup");
+    if (setupTarget === "Gomoku") chooseGame("Gomoku", "games/gomoku.html");
+    else if (setupTarget === "Battleship") chooseGame("Battleship", "games/battleship.html");
+    else if (setupTarget === "Fighter") chooseGame("Fighter", "games/fighter.html");
 
     updateLevelVisibility();
   </script>
