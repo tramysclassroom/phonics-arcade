@@ -463,6 +463,12 @@
                 <div class="cart-name">FIGHTER</div>
                 <div class="cart-tag">▶ LISTENING BATTLE</div>
               </div>
+
+              <div class="cartridge" onclick="chooseGame('Beyblade', 'games/spinner.html')">
+                <span class="cart-icon">🌀</span>
+                <div class="cart-name">BEYBLADE</div>
+                <div class="cart-tag">▶ FORGE & BATTLE</div>
+              </div>
             </div>
           </div>
 
@@ -541,7 +547,7 @@
     </div>
   </div>
 
-  <script src="data/phonics.js?v=3"></script>
+  <script src="data/phonics.js?v=4"></script>
   <script>
     // ====== 滑動選單邏輯 ======
     const viewport = document.getElementById("game-viewport");
@@ -588,7 +594,8 @@
     const GAME_URLS = {
       Gomoku: "games/gomoku.html",
       Battleship: "games/battleship.html",
-      Fighter: "games/fighter.html"
+      Fighter: "games/fighter.html",
+      Beyblade: "games/spinner.html"
     };
 
     let chosenGameName = "Gomoku";
@@ -642,6 +649,10 @@
         modeSection.classList.remove("hidden");
         fighterOptions.classList.add("hidden");
         bsOptions.classList.remove("hidden");
+      } else if (name === "Beyblade") {
+        modeSection.classList.add("hidden");       // Beyblade 固定聽音組裝，不顯示 MODE
+        fighterOptions.classList.add("hidden");
+        bsOptions.classList.add("hidden");
       } else {
         modeSection.classList.remove("hidden");
         fighterOptions.classList.add("hidden");
@@ -718,6 +729,8 @@
         url += `&mode=listening&hp=${selectedHp}`;
       } else if (chosenGameName === "Battleship") {
         url += `&mode=${selectedMode}&players=${selectedPlayers}&size=${selectedSize}`;
+      } else if (chosenGameName === "Beyblade") {
+        url += `&mode=listening`;
       } else {
         url += `&mode=${selectedMode}`;
       }
