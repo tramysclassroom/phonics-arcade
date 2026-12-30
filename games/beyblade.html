@@ -193,6 +193,7 @@
       padding: 14px;
       min-height: 460px;
       position: relative;
+      overflow: hidden;
     }
     .battle-stage.show { display: flex; }
 
@@ -229,6 +230,7 @@
       gap: 10px;
       align-items: center;
       transition: border-color 0.15s, box-shadow 0.15s;
+      z-index: 5;
     }
     .side-launcher.p2 { border-color: var(--p2); }
     .side-launcher.holding {
@@ -279,12 +281,10 @@
       width: 0%;
       transition: width 0.04s;
     }
-    /* P1 往左拉（向外拉） */
     .side-launcher.p1 .ripcord-fill {
       right: 0;
       background: linear-gradient(270deg, #0284c7, #facc15);
     }
-    /* P2 往右拉（向外拉） */
     .side-launcher.p2 .ripcord-fill {
       left: 0;
       background: linear-gradient(90deg, #e11d48, #facc15);
@@ -328,12 +328,13 @@
       color: var(--yellow);
     }
 
-    /* 中央戰鬥盤 */
+    /* 中央戰鬥盤（overflow:visible 讓拼錯的陀螺可以真的噴出盤外！） */
     .stadium-wrap {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      z-index: 10;
     }
 
     .stadium {
@@ -347,7 +348,7 @@
         inset 0 0 40px rgba(0,0,0,0.85),
         0 0 0 6px var(--yellow);
       position: relative;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .stadium::before {
@@ -408,11 +409,30 @@
     }
     .spinner-actor.stopped .spinner-rotor { animation: none; }
 
+    /* 拼錯且有發射成功：直接高速噴出戰鬥盤外！ */
+    @keyframes flyOutLeft {
+      0%   { transform: translate(-105px, 0) scale(1) rotate(0deg); opacity: 1; }
+      20%  { transform: translate(-75px, -25px) scale(1.06) rotate(-40deg); opacity: 1; }
+      100% { transform: translate(-440px, -210px) scale(0.55) rotate(-520deg); opacity: 0; }
+    }
+    @keyframes flyOutRight {
+      0%   { transform: translate(105px, 0) scale(1) rotate(0deg); opacity: 1; }
+      20%  { transform: translate(75px, -25px) scale(1.06) rotate(40deg); opacity: 1; }
+      100% { transform: translate(440px, -210px) scale(0.55) rotate(520deg); opacity: 0; }
+    }
+    .spinner-actor.fly-out-left {
+      animation: flyOutLeft 0.72s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+    }
+    .spinner-actor.fly-out-right {
+      animation: flyOutRight 0.72s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+    }
+
+    /* 拉條拉太輕（10%～39%）：進盤後搖晃沒力停在盤內 */
     @keyframes wobbleDrop {
-      0% { transform: translate(var(--tx, 0), 0) rotate(0deg) scale(1); }
-      25% { transform: translate(var(--tx, 0), 20px) rotate(-18deg) scale(0.95); }
-      55% { transform: translate(var(--tx, 0), 48px) rotate(14deg) scale(0.86); }
-      80% { transform: translate(var(--tx, 0), 74px) rotate(-8deg) scale(0.76); }
+      0%   { transform: translate(var(--tx, 0), 0) rotate(0deg) scale(1); }
+      25%  { transform: translate(var(--tx, 0), 20px) rotate(-18deg) scale(0.95); }
+      55%  { transform: translate(var(--tx, 0), 48px) rotate(14deg) scale(0.86); }
+      80%  { transform: translate(var(--tx, 0), 74px) rotate(-8deg) scale(0.76); }
       100% { transform: translate(var(--tx, 0), 96px) rotate(22deg) scale(0.72); opacity: 0.65; }
     }
     .spinner-actor.weak-drop {
@@ -434,6 +454,7 @@
       justify-content: center;
       flex-wrap: wrap;
       min-height: 44px;
+      z-index: 15;
     }
 
     .hidden { display: none !important; }
@@ -519,7 +540,7 @@
         <!-- 左側：P1 發射器（往左拉） -->
         <div class="side-launcher p1" id="lcard-1">
           <div class="launcher-title p1">P1 LAUNCHER</div>
-          <div class="launcher-state" id="lstate-1">◀ PULL &amp; HOLD</div>
+          <div class="launcher-state" id="lstate-1">◀ PULL & HOLD</div>
           <div class="ripcord-track" id="track-1">
             <div class="ripcord-fill" id="fill-1"></div>
             <div class="ripcord-teeth"></div>
@@ -546,7 +567,7 @@
         <!-- 右側：P2 發射器（往右拉） -->
         <div class="side-launcher p2" id="lcard-2">
           <div class="launcher-title p2">P2 LAUNCHER</div>
-          <div class="launcher-state" id="lstate-2">PULL &amp; HOLD ▶</div>
+          <div class="launcher-state" id="lstate-2">PULL & HOLD ▶</div>
           <div class="ripcord-track" id="track-2">
             <div class="ripcord-fill" id="fill-2"></div>
             <div class="ripcord-teeth"></div>
@@ -557,7 +578,7 @@
       </div>
 
       <div class="stage-footer">
-        <div id="result-detail" style="font-size:1.65rem; color:#bae6fd; text-align:center;"></div>
+        <div id="result-detail" style="font-size:1.55rem; color:#bae6fd; text-align:center;"></div>
         <button class="arc-btn green hidden" id="next-round-btn" onclick="newRound()" style="font-size:0.85rem; padding:12px 24px;">NEXT ROUND ▶</button>
       </div>
     </div>
@@ -613,21 +634,21 @@
       osc.stop(now + 0.3);
     }
 
-    function playPowerDown() {
+    function playFlyOutSound() {
       if (!sfxEnabled) return;
       const ctx = getAudioCtx();
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(340, now);
-      osc.frequency.exponentialRampToValueAtTime(65, now + 0.65);
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(640, now);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.45);
       gain.gain.setValueAtTime(0.24, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.72);
+      osc.stop(now + 0.5);
     }
 
     function playClashSound() {
@@ -761,11 +782,11 @@
     let ready = { 1: false, 2: false };
     let scores = { 1: 0, 2: 0 };
 
-    // 發射狀態：countdown（倒數中，不能放開）/ shoot（喊到 SHOOT! 可以放開）/ resolved（已結算）
     let stagePhase = "idle";
     let pullPower = { 1: 0, 2: 0 };
     let isHolding = { 1: false, 2: false };
     let launched = { 1: false, 2: false };
+    let weakLaunch = { 1: false, 2: false };
     let countdownTimer = null;
     let shootWindowTimer = null;
 
@@ -833,11 +854,12 @@
       }
     }
 
-    // ====== 兩側發射器：P1 往左拉、P2 往右拉；喊到 SHOOT! 才能放開 ======
+    // ====== 兩側發射器 ======
     function resetRipcordUI(team) {
       pullPower[team] = 0;
       isHolding[team] = false;
       launched[team] = false;
+      weakLaunch[team] = false;
       const card = document.getElementById(`lcard-${team}`);
       const fill = document.getElementById(`fill-${team}`);
       const handle = document.getElementById(`handle-${team}`);
@@ -869,14 +891,9 @@
       function updateFromClientX(clientX) {
         const rect = track.getBoundingClientRect();
         const maxTravel = Math.max(1, rect.width - 66);
-        let dist = 0;
-        if (team === 1) {
-          // P1 從右側往左側拉
-          dist = rect.right - clientX - 29;
-        } else {
-          // P2 從左側往右側拉
-          dist = clientX - rect.left - 29;
-        }
+        let dist = team === 1
+          ? rect.right - clientX - 29
+          : clientX - rect.left - 29;
         dist = Math.max(0, Math.min(maxTravel, dist));
         const pct = Math.round((dist / maxTravel) * 100);
         pullPower[team] = pct;
@@ -912,7 +929,6 @@
         card.classList.remove("holding");
 
         if (stagePhase === "countdown") {
-          // 還沒喊到 SHOOT! 就偷放開 -> 重置
           resetRipcordUI(team);
           stateEl.textContent = "TOO EARLY!";
           playBeep(220, 0.16);
@@ -920,10 +936,11 @@
         }
 
         if (stagePhase === "shoot" && !launched[team]) {
-          if (pullPower[team] >= 15) {
+          if (pullPower[team] >= 10) {
             launched[team] = true;
+            weakLaunch[team] = pullPower[team] < 40; // 10%～39% 視為拉太輕
             card.classList.add("launched");
-            stateEl.textContent = "LAUNCHED! ✓";
+            stateEl.textContent = weakLaunch[team] ? "WEAK LAUNCH!" : "LAUNCHED! ✓";
             playZipSound();
             checkIfBothLaunched();
           } else {
@@ -977,7 +994,6 @@
           document.getElementById("stage-status").textContent = "SHOOT! 快放開發射！";
           playBeep(880, 0.32);
           speak("Shoot!");
-          // 給兩隊 2.2 秒的放開發射時間
           shootWindowTimer = setTimeout(() => {
             if (stagePhase === "shoot") resolveBattle();
           }, 2200);
@@ -997,6 +1013,11 @@
       }
     }
 
+    function updateScoreUI() {
+      document.getElementById("score-p1").textContent = scores[1];
+      document.getElementById("score-p2").textContent = scores[2];
+    }
+
     function resolveBattle() {
       if (stagePhase === "resolved") return;
       stagePhase = "resolved";
@@ -1006,23 +1027,32 @@
 
       const l1 = launched[1];
       const l2 = launched[2];
+      const weak1 = l1 && weakLaunch[1];
+      const weak2 = l2 && weakLaunch[2];
       const w1 = assembleWord(sel[1]);
       const w2 = assembleWord(sel[2]);
       const ok1 = w1 === target.word;
       const ok2 = w2 === target.word;
 
+      // 拼對的就先 +1 分
+      let gain1 = ok1 ? 1 : 0;
+      let gain2 = ok2 ? 1 : 0;
+
       const a1 = document.getElementById("actor-p1");
       const a2 = document.getElementById("actor-p2");
+      a1.style.setProperty("--tx", "-105px");
+      a2.style.setProperty("--tx", "105px");
+
       const statusEl = document.getElementById("stage-status");
+      const detailEl = document.getElementById("result-detail");
       const finishBtn = document.getElementById("next-round-btn");
 
-      // 沒拉或沒放開的陀螺，不會出現在盤子上旋轉
+      // 沒拉或沒放開 -> 不會出現在盤子上旋轉
       if (!l1) {
         document.getElementById("lcard-1").classList.add("failed");
         document.getElementById("lstate-1").textContent = "NO LAUNCH! ✗";
       } else {
         a1.classList.add("in-stadium");
-        a1.style.setProperty("--tx", "-105px");
         a1.style.transform = "translate(-105px, 0)";
       }
       if (!l2) {
@@ -1030,94 +1060,117 @@
         document.getElementById("lstate-2").textContent = "NO LAUNCH! ✗";
       } else {
         a2.classList.add("in-stadium");
-        a2.style.setProperty("--tx", "105px");
         a2.style.transform = "translate(105px, 0)";
+      }
+
+      function finishRound(msg) {
+        scores[1] += gain1;
+        scores[2] += gain2;
+        updateScoreUI();
+        statusEl.textContent = msg;
+        const p1Txt = `P1: ${w1}${ok1 ? " ✓" : " ✗"}${gain1 ? ` (+${gain1})` : ""}`;
+        const p2Txt = `P2: ${w2}${ok2 ? " ✓" : " ✗"}${gain2 ? ` (+${gain2})` : ""}`;
+        detailEl.textContent = `Answer: ${target.display.toUpperCase()}  |  ${p1Txt}  |  ${p2Txt}`;
+        finishBtn.classList.remove("hidden");
       }
 
       // 狀況 A：兩隊都沒成功發射
       if (!l1 && !l2) {
-        statusEl.textContent = "DRAW! NO LAUNCH!";
-        playPowerDown();
-        document.getElementById("result-detail").textContent =
-          `Answer: ${target.display.toUpperCase()}  |  Neither team released on SHOOT!`;
-        finishBtn.classList.remove("hidden");
+        playFlyOutSound();
+        finishRound("NO LAUNCH! CHECK SCORES!");
         return;
       }
 
-      // 狀況 B：只有一隊成功發射
+      // 狀況 B：只有 P1 發射成功
       if (l1 && !l2) {
-        if (ok1) {
-          scores[1]++;
-          statusEl.textContent = "P1 WINS! P2 NO LAUNCH!";
-          a1.style.transform = "translate(0, 0) scale(1.12)";
-          document.getElementById("score-p1").textContent = scores[1];
-        } else {
-          statusEl.textContent = "P1 WEAK LAUNCH! P2 NO LAUNCH!";
-          playPowerDown();
+        if (!ok1) {
+          playFlyOutSound();
+          a1.classList.add("fly-out-left");
+          finishRound("P1 FLY OUT! P2 NO LAUNCH!");
+        } else if (weak1) {
+          playFlyOutSound();
           a1.classList.add("weak-drop");
-        }
-        document.getElementById("result-detail").textContent =
-          `Answer: ${target.display.toUpperCase()}  |  P1: ${w1}  |  P2: NO LAUNCH`;
-        finishBtn.classList.remove("hidden");
-        return;
-      }
-
-      if (!l1 && l2) {
-        if (ok2) {
-          scores[2]++;
-          statusEl.textContent = "P2 WINS! P1 NO LAUNCH!";
-          a2.style.transform = "translate(0, 0) scale(1.12)";
-          document.getElementById("score-p2").textContent = scores[2];
+          finishRound("P1 WEAK LAUNCH! P2 NO LAUNCH!");
         } else {
-          statusEl.textContent = "P2 WEAK LAUNCH! P1 NO LAUNCH!";
-          playPowerDown();
-          a2.classList.add("weak-drop");
+          gain1 += 1;
+          a1.style.transform = "translate(0, 0) scale(1.12)";
+          finishRound("P1 WINS! (+2 TOTAL)");
         }
-        document.getElementById("result-detail").textContent =
-          `Answer: ${target.display.toUpperCase()}  |  P1: NO LAUNCH  |  P2: ${w2}`;
-        finishBtn.classList.remove("hidden");
         return;
       }
 
-      // 狀況 C：兩隊都有成功發射 -> 拼錯的馬上沒力掉下來
+      // 狀況 C：只有 P2 發射成功
+      if (!l1 && l2) {
+        if (!ok2) {
+          playFlyOutSound();
+          a2.classList.add("fly-out-right");
+          finishRound("P2 FLY OUT! P1 NO LAUNCH!");
+        } else if (weak2) {
+          playFlyOutSound();
+          a2.classList.add("weak-drop");
+          finishRound("P2 WEAK LAUNCH! P1 NO LAUNCH!");
+        } else {
+          gain2 += 1;
+          a2.style.transform = "translate(0, 0) scale(1.12)";
+          finishRound("P2 WINS! (+2 TOTAL)");
+        }
+        return;
+      }
+
+      // 狀況 D：兩隊都發射成功，而且兩隊都錯 -> 兩顆都噴到外面！
       if (!ok1 && !ok2) {
-        statusEl.textContent = "WEAK LAUNCH! BOTH WRONG!";
-        playPowerDown();
-        a1.classList.add("weak-drop");
-        a2.classList.add("weak-drop");
-        document.getElementById("result-detail").textContent =
-          `Answer: ${target.display.toUpperCase()}  |  P1: ${w1}  |  P2: ${w2}`;
-        finishBtn.classList.remove("hidden");
+        playFlyOutSound();
+        a1.classList.add("fly-out-left");
+        a2.classList.add("fly-out-right");
+        finishRound("BOTH FLY OUT!");
         return;
       }
 
+      // 狀況 E：兩隊都發射成功，只有一方錯 -> 錯的噴到外面，對的再 +1 分！
       if (ok1 && !ok2) {
-        scores[1]++;
-        statusEl.textContent = "P2 WEAK LAUNCH! P1 WINS!";
-        playPowerDown();
-        a2.classList.add("weak-drop");
+        playFlyOutSound();
+        a2.classList.add("fly-out-right");
         a1.style.transform = "translate(0, 0) scale(1.12)";
-        document.getElementById("score-p1").textContent = scores[1];
-        document.getElementById("result-detail").textContent =
-          `Answer: ${target.display.toUpperCase()}  |  P1: ${w1} ✓  |  P2: ${w2} ✗`;
-        finishBtn.classList.remove("hidden");
+        gain1 += 1;
+        finishRound("P2 FLY OUT! P1 K.O.!");
         return;
       }
 
       if (!ok1 && ok2) {
-        scores[2]++;
-        statusEl.textContent = "P1 WEAK LAUNCH! P2 WINS!";
-        playPowerDown();
-        a1.classList.add("weak-drop");
+        playFlyOutSound();
+        a1.classList.add("fly-out-left");
         a2.style.transform = "translate(0, 0) scale(1.12)";
-        document.getElementById("score-p2").textContent = scores[2];
-        document.getElementById("result-detail").textContent =
-          `Answer: ${target.display.toUpperCase()}  |  P1: ${w1} ✗  |  P2: ${w2} ✓`;
-        finishBtn.classList.remove("hidden");
+        gain2 += 1;
+        finishRound("P1 FLY OUT! P2 K.O.!");
         return;
       }
 
-      // 狀況 D：兩隊都成功發射且都拼對 -> 激烈互撞 6 回合！
+      // 狀況 F：兩隊都發射成功且都拼對，但有人拉太輕 (WEAK LAUNCH)
+      if (weak1 && weak2) {
+        playFlyOutSound();
+        a1.classList.add("weak-drop");
+        a2.classList.add("weak-drop");
+        finishRound("BOTH WEAK LAUNCH!");
+        return;
+      }
+      if (weak1 && !weak2) {
+        playFlyOutSound();
+        a1.classList.add("weak-drop");
+        a2.style.transform = "translate(0, 0) scale(1.12)";
+        gain2 += 1;
+        finishRound("P1 WEAK LAUNCH! P2 WINS!");
+        return;
+      }
+      if (!weak1 && weak2) {
+        playFlyOutSound();
+        a2.classList.add("weak-drop");
+        a1.style.transform = "translate(0, 0) scale(1.12)";
+        gain1 += 1;
+        finishRound("P2 WEAK LAUNCH! P1 WINS!");
+        return;
+      }
+
+      // 狀況 G：兩隊都夠力且都拼對 -> 互撞 6 回合，贏的把對手打倒再 +1 分！
       const luck1 = (pullPower[1] * 0.4) + Math.random() * 60;
       const luck2 = (pullPower[2] * 0.4) + Math.random() * 60;
       const winner = luck1 >= luck2 ? 1 : 2;
@@ -1137,24 +1190,18 @@
 
         if (step >= 6) {
           clearInterval(timer);
+          playFlyOutSound();
           if (winner === 1) {
-            scores[1]++;
+            gain1 += 1;
             a1.style.transform = "translate(0, 0) scale(1.12)";
-            a2.style.transform = "translate(240px, -160px) scale(0.75)";
-            a2.classList.add("stopped");
-            statusEl.textContent = "P1 WINS! LUCKY SPIN FINISH!";
+            a2.classList.add("fly-out-right");
+            finishRound("P1 WINS! K.O. FINISH!");
           } else {
-            scores[2]++;
+            gain2 += 1;
             a2.style.transform = "translate(0, 0) scale(1.12)";
-            a1.style.transform = "translate(-240px, 160px) scale(0.75)";
-            a1.classList.add("stopped");
-            statusEl.textContent = "P2 WINS! LUCKY SPIN FINISH!";
+            a1.classList.add("fly-out-left");
+            finishRound("P2 WINS! K.O. FINISH!");
           }
-          document.getElementById("score-p1").textContent = scores[1];
-          document.getElementById("score-p2").textContent = scores[2];
-          document.getElementById("result-detail").textContent =
-            `Answer: ${target.display.toUpperCase()}  |  P1 (${pullPower[1]}%): ${w1}  |  P2 (${pullPower[2]}%): ${w2}`;
-          finishBtn.classList.remove("hidden");
         }
       }, 340);
     }
