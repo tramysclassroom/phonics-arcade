@@ -300,16 +300,7 @@ window.PHONICS_BANK = {
         { word: "right", sound: "igh", hint: "r___t", emoji: "➡️" },
         { word: "fight", sound: "igh", hint: "f___t", emoji: "🥊" },
         { word: "sight", sound: "igh", hint: "s___t", emoji: "👁️" },
-        { word: "bright", sound: "igh", hint: "br___t", emoji: "✨" },
-        // 新增
-        { word: "cry", sound: "y", hint: "cr_", emoji: "😭" },
-        { word: "fly", sound: "y", hint: "fl_", emoji: "🪰" },
-        { word: "fry", sound: "y", hint: "fr_", emoji: "🍟" },
-        { word: "sky", sound: "y", hint: "sk_", emoji: "🌤️" },
-        { word: "spy", sound: "y", hint: "sp_", emoji: "🕵️" },
-        { word: "try", sound: "y", hint: "tr_", emoji: "🎯" },
-        { word: "dry", sound: "y", hint: "dr_", emoji: "🏜️" },
-        { word: "knight", sound: "igh", hint: "kn___t", emoji: "🛡️" }
+        { word: "bright", sound: "igh", hint: "br___t", emoji: "✨" }
       ]
     }
   },
@@ -387,7 +378,7 @@ window.PHONICS_BANK = {
         { word: "tune", sound: "u_e", hint: "t_n_", emoji: "🎵" },
         // 新增
         { word: "dune", sound: "u_e", hint: "d_n_", emoji: "🏜️" },
-        { word: "june", sound: "u_e", hint: "j_n_", emoji: "📅" },
+        { word: "June", sound: "u_e", hint: "J_n_", emoji: "📅" },
         { word: "rude", sound: "u_e", hint: "r_d_", emoji: "😤" },
         { word: "rule", sound: "u_e", hint: "r_l_", emoji: "📏" },
         { word: "lute", sound: "u_e", hint: "l_t_", emoji: "🪕" },
@@ -408,13 +399,7 @@ window.PHONICS_BANK = {
         { word: "cue", sound: "ue", hint: "c__", emoji: "🎱" },
         { word: "due", sound: "ue", hint: "d__", emoji: "📅" },
         { word: "sue", sound: "ue", hint: "s__", emoji: "⚖️" },
-        { word: "cruise", sound: "ui", hint: "cr__se", emoji: "🚢" },
-        { word: "chew", sound: "ew", hint: "ch__", emoji: "😋" },
-        { word: "crew", sound: "ew", hint: "cr__", emoji: "👨‍✈️" },
-        { word: "dew", sound: "ew", hint: "d__", emoji: "💧" },
-        { word: "few", sound: "ew", hint: "f__", emoji: "🤏" },
-        { word: "new", sound: "ew", hint: "n__", emoji: "🆕" },
-        { word: "stew", sound: "ew", hint: "st__", emoji: "🍲" }
+        { word: "cruise", sound: "ui", hint: "cr__se", emoji: "🚢" }
       ]
     }
   }
