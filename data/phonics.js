@@ -16,7 +16,18 @@ window.PHONICS_BANK = {
       { word: "sad", sound: "a", hint: "s_d", emoji: "😢" },
       { word: "tag", sound: "a", hint: "t_g", emoji: "🏷️" },
       { word: "van", sound: "a", hint: "v_n", emoji: "🚐" },
-      { word: "rat", sound: "a", hint: "r_t", emoji: "🐀" }
+      { word: "rat", sound: "a", hint: "r_t", emoji: "🐀" },
+      // 新增
+      { word: "ant", sound: "a", hint: "_nt", emoji: "🐜" },
+      { word: "can", sound: "a", hint: "c_n", emoji: "🥫" },
+      { word: "dad", sound: "a", hint: "d_d", emoji: "👨‍👧" },
+      { word: "ham", sound: "a", hint: "h_m", emoji: "🍖" },
+      { word: "mad", sound: "a", hint: "m_d", emoji: "😠" },
+      { word: "nap", sound: "a", hint: "n_p", emoji: "😴" },
+      { word: "mat", sound: "a", hint: "m_t", emoji: "🧘" },
+      { word: "ram", sound: "a", hint: "r_m", emoji: "🐏" },
+      { word: "tap", sound: "a", hint: "t_p", emoji: "🚰" },
+      { word: "crab", sound: "a", hint: "cr_b", emoji: "🦀" }
     ]
   },
   short_e: {
@@ -36,7 +47,18 @@ window.PHONICS_BANK = {
       { word: "ten", sound: "e", hint: "t_n", emoji: "🔟" },
       { word: "web", sound: "e", hint: "w_b", emoji: "🕸️" },
       { word: "wet", sound: "e", hint: "w_t", emoji: "💧" },
-      { word: "bell", sound: "e", hint: "b_ll", emoji: "🔔" }
+      { word: "bell", sound: "e", hint: "b_ll", emoji: "🔔" },
+      // 新增
+      { word: "beg", sound: "e", hint: "b_g", emoji: "🙏" },
+      { word: "gem", sound: "e", hint: "g_m", emoji: "💎" },
+      { word: "peg", sound: "e", hint: "p_g", emoji: "🪝" },
+      { word: "set", sound: "e", hint: "s_t", emoji: "🧩" },
+      { word: "vet", sound: "e", hint: "v_t", emoji: "🩺" },
+      { word: "yes", sound: "e", hint: "y_s", emoji: "👍" },
+      { word: "desk", sound: "e", hint: "d_sk", emoji: "🪑" },
+      { word: "tent", sound: "e", hint: "t_nt", emoji: "⛺" },
+      { word: "vest", sound: "e", hint: "v_st", emoji: "🦺" },
+      { word: "well", sound: "e", hint: "w_ll", emoji: "🪣" }
     ]
   },
   short_i: {
@@ -56,7 +78,18 @@ window.PHONICS_BANK = {
       { word: "six", sound: "i", hint: "s_x", emoji: "6️⃣" },
       { word: "wig", sound: "i", hint: "w_g", emoji: "💇" },
       { word: "win", sound: "i", hint: "w_n", emoji: "🏆" },
-      { word: "zip", sound: "i", hint: "z_p", emoji: "🤐" }
+      { word: "zip", sound: "i", hint: "z_p", emoji: "🤐" },
+      // 新增
+      { word: "bin", sound: "i", hint: "b_n", emoji: "🗑️" },
+      { word: "dip", sound: "i", hint: "d_p", emoji: "🥣" },
+      { word: "fig", sound: "i", hint: "f_g", emoji: "🍇" },
+      { word: "fit", sound: "i", hint: "f_t", emoji: "💪" },
+      { word: "ink", sound: "i", hint: "_nk", emoji: "🖋️" },
+      { word: "kit", sound: "i", hint: "k_t", emoji: "🧰" },
+      { word: "lid", sound: "i", hint: "l_d", emoji: "🥘" },
+      { word: "mix", sound: "i", hint: "m_x", emoji: "🥄" },
+      { word: "pit", sound: "i", hint: "p_t", emoji: "🕳️" },
+      { word: "tin", sound: "i", hint: "t_n", emoji: "🥫" }
     ]
   },
   short_o: {
@@ -76,7 +109,18 @@ window.PHONICS_BANK = {
       { word: "fox", sound: "o", hint: "f_x", emoji: "🦊" },
       { word: "mop", sound: "o", hint: "m_p", emoji: "🧹" },
       { word: "top", sound: "o", hint: "t_p", emoji: "🔝" },
-      { word: "log", sound: "o", hint: "l_g", emoji: "🪵" }
+      { word: "log", sound: "o", hint: "l_g", emoji: "🪵" },
+      // 新增
+      { word: "cot", sound: "o", hint: "c_t", emoji: "🛏️" },
+      { word: "dot", sound: "o", hint: "d_t", emoji: "⚫" },
+      { word: "fog", sound: "o", hint: "f_g", emoji: "🌫️" },
+      { word: "jog", sound: "o", hint: "j_g", emoji: "🏃" },
+      { word: "nod", sound: "o", hint: "n_d", emoji: "🙂" },
+      { word: "pod", sound: "o", hint: "p_d", emoji: "🫛" },
+      { word: "rod", sound: "o", hint: "r_d", emoji: "🎣" },
+      { word: "sob", sound: "o", hint: "s_b", emoji: "😭" },
+      { word: "frog", sound: "o", hint: "fr_g", emoji: "🐸" },
+      { word: "sock", sound: "o", hint: "s_ck", emoji: "🧦" }
     ]
   },
   short_u: {
@@ -96,7 +140,18 @@ window.PHONICS_BANK = {
       { word: "run", sound: "u", hint: "r_n", emoji: "🏃" },
       { word: "mug", sound: "u", hint: "m_g", emoji: "☕" },
       { word: "nut", sound: "u", hint: "n_t", emoji: "🥜" },
-      { word: "mud", sound: "u", hint: "m_d", emoji: "💩" }
+      { word: "mud", sound: "u", hint: "m_d", emoji: "💩" },
+      // 新增
+      { word: "bud", sound: "u", hint: "b_d", emoji: "🌱" },
+      { word: "bun", sound: "u", hint: "b_n", emoji: "🍔" },
+      { word: "fun", sound: "u", hint: "f_n", emoji: "🎉" },
+      { word: "hut", sound: "u", hint: "h_t", emoji: "🛖" },
+      { word: "jug", sound: "u", hint: "j_g", emoji: "🫗" },
+      { word: "pup", sound: "u", hint: "p_p", emoji: "🐶" },
+      { word: "rub", sound: "u", hint: "r_b", emoji: "🧼" },
+      { word: "rug", sound: "u", hint: "r_g", emoji: "🧶" },
+      { word: "drum", sound: "u", hint: "dr_m", emoji: "🥁" },
+      { word: "jump", sound: "u", hint: "j_mp", emoji: "🦘" }
     ]
   },
   long_a: {
@@ -117,7 +172,18 @@ window.PHONICS_BANK = {
         { word: "game", sound: "a_e", hint: "g_m_", emoji: "🎮" },
         { word: "name", sound: "a_e", hint: "n_m_", emoji: "📛" },
         { word: "vase", sound: "a_e", hint: "v_s_", emoji: "🏺" },
-        { word: "maze", sound: "a_e", hint: "m_z_", emoji: "🌀" }
+        { word: "maze", sound: "a_e", hint: "m_z_", emoji: "🌀" },
+        // 新增
+        { word: "face", sound: "a_e", hint: "f_c_", emoji: "😀" },
+        { word: "race", sound: "a_e", hint: "r_c_", emoji: "🏁" },
+        { word: "cage", sound: "a_e", hint: "c_g_", emoji: "🐦" },
+        { word: "page", sound: "a_e", hint: "p_g_", emoji: "📄" },
+        { word: "rake", sound: "a_e", hint: "r_k_", emoji: "🍂" },
+        { word: "late", sound: "a_e", hint: "l_t_", emoji: "⏰" },
+        { word: "same", sound: "a_e", hint: "s_m_", emoji: "👯" },
+        { word: "mane", sound: "a_e", hint: "m_n_", emoji: "🦁" },
+        { word: "plane", sound: "a_e", hint: "pl_n_", emoji: "✈️" },
+        { word: "snake", sound: "a_e", hint: "sn_k_", emoji: "🐍" }
       ],
       hard: [
         { word: "rain", sound: "ai", hint: "r__n", emoji: "🌧️" },
@@ -131,7 +197,18 @@ window.PHONICS_BANK = {
         { word: "pay", sound: "ay", hint: "p__", emoji: "💰" },
         { word: "play", sound: "ay", hint: "pl__", emoji: "🎲" },
         { word: "say", sound: "ay", hint: "s__", emoji: "💬" },
-        { word: "hay", sound: "ay", hint: "h__", emoji: "🌾" }
+        { word: "hay", sound: "ay", hint: "h__", emoji: "🌾" },
+        // 新增
+        { word: "sail", sound: "ai", hint: "s__l", emoji: "⛵" },
+        { word: "snail", sound: "ai", hint: "sn__l", emoji: "🐌" },
+        { word: "paint", sound: "ai", hint: "p__nt", emoji: "🎨" },
+        { word: "chain", sound: "ai", hint: "ch__n", emoji: "⛓️" },
+        { word: "wait", sound: "ai", hint: "w__t", emoji: "⏳" },
+        { word: "bay", sound: "ay", hint: "b__", emoji: "🏖️" },
+        { word: "pray", sound: "ay", hint: "pr__", emoji: "🙏" },
+        { word: "stay", sound: "ay", hint: "st__", emoji: "🛑" },
+        { word: "tray", sound: "ay", hint: "tr__", emoji: "🍽️" },
+        { word: "clay", sound: "ay", hint: "cl__", emoji: "🏺" }
       ]
     }
   },
@@ -145,7 +222,13 @@ window.PHONICS_BANK = {
         { word: "here", sound: "e_e", hint: "h_r_", emoji: "👇" },
         { word: "these", sound: "e_e", hint: "th_s_", emoji: "👉" },
         { word: "theme", sound: "e_e", hint: "th_m_", emoji: "🎭" },
-        { word: "gene", sound: "e_e", hint: "g_n_", emoji: "🧬" }
+        { word: "gene", sound: "e_e", hint: "g_n_", emoji: "🧬" },
+        // 新增
+        { word: "meme", sound: "e_e", hint: "m_m_", emoji: "🤣" },
+        { word: "mete", sound: "e_e", hint: "m_t_", emoji: "⚖️" },
+        { word: "scene", sound: "e_e", hint: "sc_n_", emoji: "🎬" },
+        { word: "Zeke", sound: "e_e", hint: "Z_k_", emoji: "🧑" },
+        { word: "Steve", sound: "e_e", hint: "St_v_", emoji: "👨" }
       ],
       hard: [
         { word: "bee", sound: "ee", hint: "b__", emoji: "🐝" },
@@ -159,7 +242,18 @@ window.PHONICS_BANK = {
         { word: "jeep", sound: "ee", hint: "j__p", emoji: "🚙" },
         { word: "keep", sound: "ee", hint: "k__p", emoji: "📦" },
         { word: "sheep", sound: "ee", hint: "sh__p", emoji: "🐑" },
-        { word: "sleep", sound: "ee", hint: "sl__p", emoji: "😴" }
+        { word: "sleep", sound: "ee", hint: "sl__p", emoji: "😴" },
+        // 新增
+        { word: "eat", sound: "ea", hint: "__t", emoji: "🍽️" },
+        { word: "tea", sound: "ea", hint: "t__", emoji: "🍵" },
+        { word: "sea", sound: "ea", hint: "s__", emoji: "🌊" },
+        { word: "leaf", sound: "ea", hint: "l__f", emoji: "🍃" },
+        { word: "meat", sound: "ea", hint: "m__t", emoji: "🥩" },
+        { word: "read", sound: "ea", hint: "r__d", emoji: "📖" },
+        { word: "seat", sound: "ea", hint: "s__t", emoji: "💺" },
+        { word: "bead", sound: "ea", hint: "b__d", emoji: "📿" },
+        { word: "team", sound: "ea", hint: "t__m", emoji: "👥" },
+        { word: "beach", sound: "ea", hint: "b__ch", emoji: "🏖️" }
       ]
     }
   },
@@ -181,7 +275,18 @@ window.PHONICS_BANK = {
         { word: "dime", sound: "i_e", hint: "d_m_", emoji: "🪙" },
         { word: "dice", sound: "i_e", hint: "d_c_", emoji: "🎲" },
         { word: "mice", sound: "i_e", hint: "m_c_", emoji: "🐭" },
-        { word: "rice", sound: "i_e", hint: "r_c_", emoji: "🍚" }
+        { word: "rice", sound: "i_e", hint: "r_c_", emoji: "🍚" },
+        // 新增
+        { word: "dive", sound: "i_e", hint: "d_v_", emoji: "🤿" },
+        { word: "hide", sound: "i_e", hint: "h_d_", emoji: "🙈" },
+        { word: "ride", sound: "i_e", hint: "r_d_", emoji: "🏇" },
+        { word: "line", sound: "i_e", hint: "l_n_", emoji: "📏" },
+        { word: "lime", sound: "i_e", hint: "l_m_", emoji: "🍋" },
+        { word: "pipe", sound: "i_e", hint: "p_p_", emoji: "🪈" },
+        { word: "fire", sound: "i_e", hint: "f_r_", emoji: "🔥" },
+        { word: "tire", sound: "i_e", hint: "t_r_", emoji: "🛞" },
+        { word: "prize", sound: "i_e", hint: "pr_z_", emoji: "🏆" },
+        { word: "smile", sound: "i_e", hint: "sm_l_", emoji: "😄" }
       ],
       hard: [
         { word: "pie", sound: "ie", hint: "p__", emoji: "🥧" },
@@ -195,7 +300,16 @@ window.PHONICS_BANK = {
         { word: "right", sound: "igh", hint: "r___t", emoji: "➡️" },
         { word: "fight", sound: "igh", hint: "f___t", emoji: "🥊" },
         { word: "sight", sound: "igh", hint: "s___t", emoji: "👁️" },
-        { word: "bright", sound: "igh", hint: "br___t", emoji: "✨" }
+        { word: "bright", sound: "igh", hint: "br___t", emoji: "✨" },
+        // 新增
+        { word: "cry", sound: "y", hint: "cr_", emoji: "😭" },
+        { word: "fly", sound: "y", hint: "fl_", emoji: "🪰" },
+        { word: "fry", sound: "y", hint: "fr_", emoji: "🍟" },
+        { word: "sky", sound: "y", hint: "sk_", emoji: "🌤️" },
+        { word: "spy", sound: "y", hint: "sp_", emoji: "🕵️" },
+        { word: "try", sound: "y", hint: "tr_", emoji: "🎯" },
+        { word: "dry", sound: "y", hint: "dr_", emoji: "🏜️" },
+        { word: "knight", sound: "igh", hint: "kn___t", emoji: "🛡️" }
       ]
     }
   },
@@ -217,7 +331,18 @@ window.PHONICS_BANK = {
         { word: "rope", sound: "o_e", hint: "r_p_", emoji: "🪢" },
         { word: "hole", sound: "o_e", hint: "h_l_", emoji: "🕳️" },
         { word: "pole", sound: "o_e", hint: "p_l_", emoji: "🚩" },
-        { word: "poke", sound: "o_e", hint: "p_k_", emoji: "👉" }
+        { word: "poke", sound: "o_e", hint: "p_k_", emoji: "👉" },
+        // 新增
+        { word: "dome", sound: "o_e", hint: "d_m_", emoji: "🏛️" },
+        { word: "mole", sound: "o_e", hint: "m_l_", emoji: "🐹" },
+        { word: "vote", sound: "o_e", hint: "v_t_", emoji: "🗳️" },
+        { word: "zone", sound: "o_e", hint: "z_n_", emoji: "🚧" },
+        { word: "hose", sound: "o_e", hint: "h_s_", emoji: "🚒" },
+        { word: "pose", sound: "o_e", hint: "p_s_", emoji: "📸" },
+        { word: "stone", sound: "o_e", hint: "st_n_", emoji: "🪨" },
+        { word: "smoke", sound: "o_e", hint: "sm_k_", emoji: "💨" },
+        { word: "globe", sound: "o_e", hint: "gl_b_", emoji: "🌍" },
+        { word: "phone", sound: "o_e", hint: "ph_n_", emoji: "📱" }
       ],
       hard: [
         { word: "boat", sound: "oa", hint: "b__t", emoji: "⛵" },
@@ -227,7 +352,18 @@ window.PHONICS_BANK = {
         { word: "goat", sound: "oa", hint: "g__t", emoji: "🐐" },
         { word: "snow", sound: "ow", hint: "sn__", emoji: "❄️" },
         { word: "bow", sound: "ow", hint: "b__", emoji: "🎀" },
-        { word: "crow", sound: "ow", hint: "cr__", emoji: "🐦‍⬛" }
+        { word: "crow", sound: "ow", hint: "cr__", emoji: "🐦‍⬛" },
+        // 新增
+        { word: "toad", sound: "oa", hint: "t__d", emoji: "🐸" },
+        { word: "loaf", sound: "oa", hint: "l__f", emoji: "🍞" },
+        { word: "goal", sound: "oa", hint: "g__l", emoji: "⚽" },
+        { word: "toast", sound: "oa", hint: "t__st", emoji: "🍞" },
+        { word: "blow", sound: "ow", hint: "bl__", emoji: "🌬️" },
+        { word: "glow", sound: "ow", hint: "gl__", emoji: "✨" },
+        { word: "grow", sound: "ow", hint: "gr__", emoji: "🌱" },
+        { word: "row", sound: "ow", hint: "r__", emoji: "🚣" },
+        { word: "slow", sound: "ow", hint: "sl__", emoji: "🐢" },
+        { word: "bowl", sound: "ow", hint: "b__l", emoji: "🥣" }
       ]
     }
   },
@@ -248,7 +384,15 @@ window.PHONICS_BANK = {
         { word: "muse", sound: "u_e", hint: "m_s_", emoji: "💭" },
         { word: "duke", sound: "u_e", hint: "d_k_", emoji: "👑" },
         { word: "tube", sound: "u_e", hint: "t_b_", emoji: "🧪" },
-        { word: "tune", sound: "u_e", hint: "t_n_", emoji: "🎵" }
+        { word: "tune", sound: "u_e", hint: "t_n_", emoji: "🎵" },
+        // 新增
+        { word: "dune", sound: "u_e", hint: "d_n_", emoji: "🏜️" },
+        { word: "june", sound: "u_e", hint: "j_n_", emoji: "📅" },
+        { word: "rude", sound: "u_e", hint: "r_d_", emoji: "😤" },
+        { word: "rule", sound: "u_e", hint: "r_l_", emoji: "📏" },
+        { word: "lute", sound: "u_e", hint: "l_t_", emoji: "🪕" },
+        { word: "flute", sound: "u_e", hint: "fl_t_", emoji: "🪈" },
+        { word: "prune", sound: "u_e", hint: "pr_n_", emoji: "🫐" }
       ],
       hard: [
         { word: "blue", sound: "ue", hint: "bl__", emoji: "🔵" },
@@ -259,7 +403,18 @@ window.PHONICS_BANK = {
         { word: "juice", sound: "ui", hint: "j__ce", emoji: "🧃" },
         { word: "suit", sound: "ui", hint: "s__t", emoji: "👔" },
         { word: "swimsuit", sound: "ui", hint: "swims__t", emoji: "🩱" },
-        { word: "bruise", sound: "ui", hint: "br__se", emoji: "🩹" }
+        { word: "bruise", sound: "ui", hint: "br__se", emoji: "🩹" },
+        // 新增
+        { word: "cue", sound: "ue", hint: "c__", emoji: "🎱" },
+        { word: "due", sound: "ue", hint: "d__", emoji: "📅" },
+        { word: "sue", sound: "ue", hint: "s__", emoji: "⚖️" },
+        { word: "cruise", sound: "ui", hint: "cr__se", emoji: "🚢" },
+        { word: "chew", sound: "ew", hint: "ch__", emoji: "😋" },
+        { word: "crew", sound: "ew", hint: "cr__", emoji: "👨‍✈️" },
+        { word: "dew", sound: "ew", hint: "d__", emoji: "💧" },
+        { word: "few", sound: "ew", hint: "f__", emoji: "🤏" },
+        { word: "new", sound: "ew", hint: "n__", emoji: "🆕" },
+        { word: "stew", sound: "ew", hint: "st__", emoji: "🍲" }
       ]
     }
   }
